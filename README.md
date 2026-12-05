@@ -1,0 +1,27 @@
+# Thompson Learner
+
+A small language-learning web prototype for Russian speakers. It includes English, Mandarin Chinese, Spanish, German, French, Korean, Japanese, Uzbek, Turkish, and Arabic. Non-Chinese courses offer Beginner through Upper-Intermediate; Mandarin offers HSK 1 through HSK 6.
+
+The interface uses a red, cream, and ink palette inspired by [Thompson's official website](https://thompson.uz/ru), and displays its official logo. The logo requires an internet connection. Thompson Learner is an independent prototype, not an official Thompson service.
+
+Speech synthesis uses the English voices installed in the browser or operating system; install an English voice for natural pronunciation.
+
+## Run
+
+Open `index.html` in a modern browser. No build step or dependencies are required. Progress is saved in that browser's local storage.
+
+## Included
+
+- Ten language options, five CEFR-style levels for non-Chinese languages, and six HSK levels for Mandarin
+- Six progressive lessons per course: vocabulary, contextual phrases, listening, word order, reading, and review
+- Level-specific vocabulary and exercise difficulty, including HSK 1–6
+- Mandarin Hanzi selection exercises with pinyin hints instead of typing
+- Topic-based English conversation practice with typed replies, browser speech recognition, and speech synthesis with selectable English voices, adjustable speed, and auto-play
+- A rotating English phrase of the day with a translation, usage tip, and listen button
+- Switchable light and dark themes, saved in the browser, with seasonal winter snowfall (December–February)
+- Conversation practice is a scripted, local trainer; it does not connect to a generative AI service
+- XP, a daily streak, hearts, lesson unlocks, and per-course progress
+- A saved vocabulary list and progress profile
+- Responsive layout for desktop and mobile
+
+This is a front-end prototype: it has no account system, backend, or cross-device progress sync.

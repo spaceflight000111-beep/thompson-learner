@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#faf8f5">
+  <meta name="description" content="Thompson Learner — учи языки, проходи короткие уроки и практикуй разговорный английский.">
+  <title>Thompson Learner — учи языки шаг за шагом</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" aria-label="Главная навигация">
+      <a class="brand" href="#" aria-label="Thompson Learner, главная">
+        <img src="https://thompson.uz/assets/logo/hub-logo.webp" alt="Thompson">
+        <span class="brand-learner">LEARNER</span>
+      </a>
+      <p class="side-label">МОЁ ОБУЧЕНИЕ</p>
+      <nav class="navigation">
+        <button class="nav-item active" type="button" data-view="learn"><span aria-hidden="true">⌂</span> Учиться</button>
+        <button class="nav-item" type="button" data-view="chat"><span aria-hidden="true">◌</span> Диалог</button>
+        <button class="nav-item" type="button" data-view="words"><span aria-hidden="true">▤</span> Мои слова</button>
+        <button class="nav-item" type="button" data-view="profile"><span aria-hidden="true">◉</span> Профиль</button>
+      </nav>
+      <div class="sidebar-course">
+        <span id="sidebar-flag" class="course-flag" aria-hidden="true">🇬🇧</span>
+        <span><strong id="sidebar-language">Английский</strong><small id="sidebar-level">Начинающий</small></span>
+        <span class="chevron" aria-hidden="true">•</span>
+      </div>
+      <div class="sidebar-bottom">
+        <div class="avatar" aria-hidden="true">A</div>
+        <span><strong>Мой путь</strong><small>Начинающий</small></span>
+        <span class="settings" aria-hidden="true">⚙</span>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">ТВОЙ УЧЕБНЫЙ МАРШРУТ</p>
+          <h1 id="greeting">Продолжим учиться?</h1>
+        </div>
+        <div class="stats" aria-label="Твои достижения">
+          <div class="stat"><span class="stat-icon flame" aria-hidden="true">♨</span><strong id="streak-count">0</strong><span>дней подряд</span></div>
+          <div class="stat"><span class="stat-icon gem" aria-hidden="true">✦</span><strong id="xp-count">0</strong><span>XP</span></div>
+          <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Включить тёмную тему" aria-pressed="false" title="Переключить тему"><span aria-hidden="true">☾</span><span id="theme-toggle-label">Тёмная</span></button>
+          <button class="profile-button" type="button" data-view="profile" aria-label="Открыть профиль">A</button>
+        </div>
+      </header>
+
+      <div id="notice" class="notice" role="status" aria-live="polite" hidden></div>
+      <section id="learn-view" class="view">
+        <div class="course-controls">
+          <label>
+            <span>Я хочу учить</span>
+            <select id="language-select" aria-label="Выбери язык"></select>
+          </label>
+          <label>
+            <span>Мой уровень</span>
+            <select id="level-select" aria-label="Выбери уровень"></select>
+          </label>
+          <p id="level-description"></p>
+        </div>
+        <div class="welcome-card">
+          <div class="welcome-copy">
+            <span id="course-pill" class="pill">ТВОЙ МАРШРУТ</span>
+            <h2 id="course-title">Язык — шаг за шагом</h2>
+            <p id="course-description">Короткие уроки, полезные слова и немного практики каждый день.</p>
+            <button id="continue-button" class="button button-primary" type="button">Начать урок <span aria-hidden="true">→</span></button>
+          </div>
+          <div class="welcome-art" aria-hidden="true">
+            <div class="sun"></div><div class="hill hill-back"></div><div class="hill hill-front"></div>
+            <div class="trail"></div><div class="art-note note-one">hello!</div><div class="art-note note-two">✦</div>
+          </div>
+        </div>
+
+        <button class="chat-launch" type="button" data-start-chat="travel">
+          <span class="chat-launch-icon" aria-hidden="true">✦</span>
+          <span class="chat-launch-copy"><strong>Поговори на английском</strong><small>Выбери тему, отвечай текстом или голосом и практикуйся без страха ошибиться.</small></span>
+          <span class="chat-launch-arrow" aria-hidden="true">→</span>
+        </button>
+        <aside class="daily-phrase" aria-label="Английская фраза дня">
+          <div class="daily-phrase-icon" aria-hidden="true">Aa</div>
+          <div class="daily-phrase-copy">
+            <p class="eyebrow">ФРАЗА ДНЯ · ENGLISH</p>
+            <strong id="daily-phrase-text"></strong>
+            <span id="daily-phrase-translation"></span>
+            <small id="daily-phrase-example"></small>
+          </div>
+          <button id="daily-phrase-speak" class="phrase-listen" type="button">▶ Послушать</button>
+        </aside>
+
+        <div class="section-heading">
+          <div><p class="eyebrow">ТВОЯ ПРОГРАММА</p><h2 id="path-title">Путь новичка</h2></div>
+          <span id="progress-label" class="progress-label">0 из 6 уроков</span>
+        </div>
+        <div class="unit-card">
+          <div class="unit-header"><div class="unit-icon">01</div><div><h3 id="unit-title">Первые слова</h3><p id="unit-description">Слова, фразы и практика</p></div><span id="unit-tag" class="unit-tag">A1</span></div>
+          <div class="lesson-list" id="lesson-list"></div>
+        </div>
+        <p class="footnote">Уроки — это короткая практика. Занимайся в своём темпе и возвращайся к словам, когда захочешь.</p>
+        <aside class="school-info" aria-label="Информация о Thompson School">
+          <a class="school-logo" href="https://thompson.uz/ru" target="_blank" rel="noopener noreferrer" aria-label="Официальный сайт Thompson">
+            <img src="https://thompson.uz/assets/logo/hub-logo.webp" alt="Логотип Thompson" loading="lazy" decoding="async">
+          </a>
+          <div class="school-copy">
+            <p class="eyebrow">О THOMPSON SCHOOL · ТАШКЕНТ</p>
+            <h3>Thompson School</h3>
+            <p>Thompson — образовательная сеть, основанная в 2018 году. Thompson Learning Center предлагает курсы General English и подготовку к IELTS.</p>
+            <a href="https://thompson.uz/ru" target="_blank" rel="noopener noreferrer">Официальный сайт Thompson <span aria-hidden="true">↗</span></a>
+            <small>Thompson Learner — учебный прототип, не официальный сервис Thompson.</small>
+          </div>
+        </aside>
+      </section>
+
+      <section id="chat-view" class="view chat-view" hidden>
+        <div class="page-heading"><p class="eyebrow">РАЗГОВОРНАЯ ПРАКТИКА · ENGLISH</p><h2>Диалог с AI-тренером</h2><p>Выбери тему, отвечай на английском — текстом или голосом.</p></div>
+        <div class="chat-toolbar">
+          <label><span>Тема разговора</span><select id="chat-topic-select" aria-label="Тема разговора"></select></label>
+          <label><span>Мой уровень</span><select id="chat-level-select" aria-label="Уровень английского"></select></label>
+          <button id="start-chat-button" class="button button-primary" type="button">Начать разговор</button>
+        </div>
+        <div class="speech-settings">
+          <label class="speech-voice-label"><span>Голос</span><select id="speech-voice-select" aria-label="Голос озвучивания"></select></label>
+          <label class="speech-speed-label"><span>Скорость <output id="speech-rate-value" for="speech-rate">0.9×</output></span><input id="speech-rate" type="range" min="0.7" max="1.15" step="0.05" value="0.9" aria-label="Скорость речи"></label>
+          <label class="auto-speech-label"><input id="auto-speech" type="checkbox" checked><span>Озвучивать ответы</span></label>
+          <button id="speech-test-button" class="speech-test" type="button">▶ Проверить голос</button>
+          <p id="speech-voice-hint" class="speech-voice-hint" role="status" aria-live="polite"></p>
+        </div>
+        <div class="chat-notice"><strong>AI-практика:</strong> здесь работает тематический тренажёр с подготовленными репликами, а не подключённая внешняя AI-модель. Голосовой ввод зависит от поддержки браузера.</div>
+        <section class="chat-panel" aria-label="Английский диалог">
+          <div class="chat-topic-heading"><span id="chat-topic-icon" aria-hidden="true">✈</span><div><strong id="chat-topic-title">Путешествия</strong><small id="chat-topic-subtitle">Ситуации в аэропорту и в поездке</small></div><button id="reset-chat-button" class="chat-reset" type="button">Новый диалог</button></div>
+          <div id="chat-messages" class="chat-messages" role="log" aria-live="polite" aria-relevant="additions"></div>
+          <div id="chat-suggestions" class="chat-suggestions" aria-label="Варианты ответа"></div>
+          <form id="chat-form" class="chat-form">
+            <input id="chat-input" type="text" autocomplete="off" placeholder="Напиши ответ на английском…" aria-label="Твоё сообщение на английском" disabled>
+            <button id="chat-mic-button" class="chat-tool-button" type="button" aria-label="Надиктовать ответ" title="Надиктовать ответ" disabled>🎙</button>
+            <button id="chat-send-button" class="button button-primary" type="submit" disabled>Отправить</button>
+          </form>
+          <p id="chat-status" class="chat-status" aria-live="polite">Выбери тему и начни диалог.</p>
+        </section>
+      </section>
+
+      <section id="words-view" class="view" hidden>
+        <div class="page-heading"><p class="eyebrow">ТВОЯ КОЛЛЕКЦИЯ</p><h2>Мои слова</h2><p id="words-description">Слова из пройденных уроков.</p></div>
+        <div id="word-list" class="word-grid"></div>
+      </section>
+
+      <section id="profile-view" class="view" hidden>
+        <div class="page-heading"><p class="eyebrow">ТВОЙ ПРОГРЕСС</p><h2>Мой профиль</h2><p>Каждый пройденный урок — ещё один шаг вперёд.</p></div>
+        <div class="profile-card">
+          <div class="avatar avatar-large">A</div>
+          <div><h3>Мой путь</h3><p id="profile-course">Начинающий · Английский</p></div>
+        </div>
+        <div class="profile-stats">
+          <div class="metric-card"><strong id="profile-xp">0</strong><span>очков XP</span></div>
+          <div class="metric-card"><strong id="profile-lessons">0 / 6</strong><span>уроков пройдено</span></div>
+          <div class="metric-card"><strong id="profile-streak">0</strong><span>дней подряд</span></div>
+        </div>
+      </section>
+
+      <section id="lesson-view" class="view lesson-view" hidden>
+        <div class="lesson-top">
+          <button id="exit-lesson" class="icon-button" type="button" aria-label="Выйти из урока">×</button>
+          <div class="lesson-progress"><div id="lesson-progress-fill"></div></div>
+          <span class="heart-count"><span aria-hidden="true">♥</span> <b id="heart-count">5</b></span>
+        </div>
+        <div class="exercise">
+          <p class="eyebrow" id="question-count">ВОПРОС 1 ИЗ 5</p>
+          <h2 id="question-title">Что означает это слово?</h2>
+          <div class="word-prompt"><span class="prompt-icon" aria-hidden="true">Aa</span><div><small id="prompt-label">ПЕРЕВЕДИ НА РУССКИЙ</small><strong id="prompt-word" dir="auto">hello</strong><small id="word-reading" class="word-reading" hidden></small></div><button id="speak-word" class="speak-button" type="button" aria-label="Прослушать слово" hidden>▶</button></div>
+          <div id="answer-options" class="answer-options"></div>
+          <div id="answer-feedback" class="answer-feedback" aria-live="polite" hidden></div>
+          <button id="check-answer" class="button button-primary button-wide" type="button" disabled>Проверить</button>
+          <button id="next-question" class="button button-primary button-wide" type="button" hidden>Дальше</button>
+        </div>
+      </section>
+    </main>
+  </div>
+  <canvas id="seasonal-snow" class="seasonal-snow" aria-hidden="true" hidden></canvas>
+</body>
+</html>
