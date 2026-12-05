@@ -481,6 +481,7 @@ let hearts = 5;
 let earnedThisLesson = 0;
 let activeChatTopic = null;
 let activeChatTurn = 0;
+let chatHistory = [];
 let chatRecognition = null;
 let speechVoices = [];
 
@@ -1296,22 +1297,83 @@ function renderChatSuggestions(topic) {
   });
 }
 
+function getAIChatEndpoint() {
+  const endpoint = window.THOMPSON_AI_API_URL;
+  return typeof endpoint === "string" && /^https:\/\/\S+$/i.test(endpoint) ? endpoint : "";
+}
+
+function setChatBusy(busy) {
+  $("#chat-input").disabled = busy || !activeChatTopic;
+  $("#chat-mic-button").disabled = busy || !activeChatTopic;
+  $("#chat-send-button").disabled = busy || !$("#chat-input").value.trim();
+  $("#start-chat-button").disabled = busy;
+  $("#reset-chat-button").disabled = busy;
+}
+
+async function requestAIChatResponse() {
+  const endpoint = getAIChatEndpoint();
+  if (!endpoint) return false;
+  const level = CHAT_LEVELS.find((item) => item.id === $("#chat-level-select").value) || CHAT_LEVELS[0];
+  setChatBusy(true);
+  $("#chat-status").textContent = "ИИ готовит ответ…";
+  try {
+    const response = await fetch(endpoint, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        topicId: activeChatTopic.id,
+        levelId: level.id,
+        messages: chatHistory.slice(-12)
+      })
+    });
+    const result = await response.json();
+    if (!response.ok || typeof result.reply !== "string" || !result.reply.trim()) {
+      $("#chat-status").textContent = response.status === 429
+        ? "Слишком много сообщений подряд. Подожди минуту и попробуй снова."
+        : response.status === 503
+          ? "ИИ-сервер ещё не настроен. Пока используй обычный тренажёр."
+          : "Не удалось связаться с ИИ-сервером. Проверь подключение или попробуй позже.";
+      return false;
+    }
+    chatHistory.push({ role: "assistant", content: result.reply });
+    appendChatMessage("assistant", result.reply);
+    $("#chat-status").textContent = `ИИ-тренер · ${level.name} · продолжай разговор на английском.`;
+    return true;
+  } catch {
+    $("#chat-status").textContent = "Не удалось связаться с ИИ-сервером. Проверь подключение или попробуй позже.";
+    return false;
+  } finally {
+    setChatBusy(false);
+  }
+}
+
 function startChat() {
   renderChatSelectors();
   activeChatTopic = CHAT_TOPICS.find((topic) => topic.id === $("#chat-topic-select").value) || CHAT_TOPICS[0];
   const level = CHAT_LEVELS.find((item) => item.id === $("#chat-level-select").value) || CHAT_LEVELS[0];
   activeChatTurn = 0;
+  chatHistory = [];
   $("#chat-topic-icon").textContent = activeChatTopic.icon;
   $("#chat-topic-title").textContent = activeChatTopic.title;
   $("#chat-topic-subtitle").textContent = activeChatTopic.description;
   $("#chat-messages").replaceChildren();
-  $("#chat-input").disabled = false;
-  $("#chat-mic-button").disabled = false;
-  $("#chat-send-button").disabled = true;
   $("#chat-input").value = "";
-  $("#chat-status").textContent = `Диалог начат · ${level.name}`;
   renderChatSuggestions(activeChatTopic);
-  appendChatMessage("assistant", `Hi! Let's practice English. ${activeChatTopic.questions[level.promptStyle][0]}`);
+  const endpoint = getAIChatEndpoint();
+  $("#chat-notice").innerHTML = endpoint
+    ? "<strong>ИИ-практика:</strong> подключён ИИ-тренер. Он поддерживает разговор и помогает практиковать английский."
+    : "<strong>AI-практика:</strong> тематический тренажёр работает с подготовленными репликами, пока не настроен ИИ-сервер. Голосовой ввод зависит от поддержки браузера.";
+  if (endpoint) {
+    $("#chat-status").textContent = `Подключаем ИИ-тренера · ${level.name}…`;
+    setChatBusy(true);
+    requestAIChatResponse();
+  } else {
+    $("#chat-input").disabled = false;
+    $("#chat-mic-button").disabled = false;
+    $("#chat-send-button").disabled = true;
+    $("#chat-status").textContent = `Диалог начат · ${level.name}`;
+    appendChatMessage("assistant", `Hi! Let's practice English. ${activeChatTopic.questions[level.promptStyle][0]}`);
+  }
   $("#chat-input").focus();
 }
 
@@ -1320,7 +1382,12 @@ function sendChatMessage(text) {
   if (!message || !activeChatTopic) return;
   appendChatMessage("user", message);
   $("#chat-input").value = "";
+  chatHistory.push({ role: "user", content: message });
   $("#chat-send-button").disabled = true;
+  if (getAIChatEndpoint()) {
+    requestAIChatResponse();
+    return;
+  }
   const level = CHAT_LEVELS.find((item) => item.id === $("#chat-level-select").value) || CHAT_LEVELS[0];
   activeChatTurn += 1;
   const questions = activeChatTopic.questions[level.promptStyle];

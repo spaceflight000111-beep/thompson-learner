@@ -19,9 +19,9 @@ Open `index.html` in a modern browser. No build step or dependencies are require
 - Topic-based English conversation practice with typed replies, browser speech recognition, and speech synthesis with selectable English voices, adjustable speed, and auto-play
 - A rotating English phrase of the day with a translation, usage tip, and listen button
 - Switchable light and dark themes, saved in the browser, with seasonal winter snowfall (December–February)
-- Conversation practice is a scripted, local trainer; it does not connect to a generative AI service
+- Conversation practice has a scripted mode and can connect to a generative AI service through a separately deployed Cloudflare Worker
 - XP, a daily streak, hearts, lesson unlocks, and per-course progress
 - A saved vocabulary list and progress profile
 - Responsive layout for desktop and mobile
 
-This is a front-end prototype: it has no account system, backend, or cross-device progress sync.
+The public GitHub Pages site does not provide a backend. The AI trainer stays in scripted mode until its Worker is deployed, its API key is configured as a server secret, and `ai-config.js` is pointed to the Worker. See `ai-worker/README.md`. This prototype has no account system or cross-device progress sync.

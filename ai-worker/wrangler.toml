@@ -1,0 +1,14 @@
+name = "thompson-learner-ai"
+main = "src/index.js"
+compatibility_date = "2026-12-05"
+workers_dev = true
+
+[vars]
+ALLOWED_ORIGIN = "https://spaceflight000111-beep.github.io"
+AI_MODEL = "gpt-4o-mini"
+
+[[unsafe.bindings]]
+name = "AI_LIMITER"
+type = "ratelimit"
+namespace_id = "1001"
+simple = { limit = 10, period = 60 }

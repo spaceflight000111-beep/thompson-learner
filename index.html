@@ -7,6 +7,7 @@
   <meta name="description" content="Thompson Learner — учи языки, проходи короткие уроки и практикуй разговорный английский.">
   <title>Thompson Learner — учи языки шаг за шагом</title>
   <link rel="stylesheet" href="style.css">
+  <script src="ai-config.js" defer></script>
   <script src="app.js" defer></script>
 </head>
 <body>
@@ -128,7 +129,7 @@
           <button id="speech-test-button" class="speech-test" type="button">▶ Проверить голос</button>
           <p id="speech-voice-hint" class="speech-voice-hint" role="status" aria-live="polite"></p>
         </div>
-        <div class="chat-notice"><strong>AI-практика:</strong> здесь работает тематический тренажёр с подготовленными репликами, а не подключённая внешняя AI-модель. Голосовой ввод зависит от поддержки браузера.</div>
+        <div id="chat-notice" class="chat-notice"><strong>AI-практика:</strong> тематический тренажёр работает с подготовленными репликами, пока не настроен ИИ-сервер. Голосовой ввод зависит от поддержки браузера.</div>
         <section class="chat-panel" aria-label="Английский диалог">
           <div class="chat-topic-heading"><span id="chat-topic-icon" aria-hidden="true">✈</span><div><strong id="chat-topic-title">Путешествия</strong><small id="chat-topic-subtitle">Ситуации в аэропорту и в поездке</small></div><button id="reset-chat-button" class="chat-reset" type="button">Новый диалог</button></div>
           <div id="chat-messages" class="chat-messages" role="log" aria-live="polite" aria-relevant="additions"></div>
