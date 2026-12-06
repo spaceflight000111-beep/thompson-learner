@@ -6,9 +6,9 @@
   <meta name="theme-color" content="#faf8f5">
   <meta name="description" content="Короткие уроки и практика языков с Thompson Learner.">
   <title>Thompson Learner — языковая практика</title>
-  <link rel="stylesheet" href="style.css?v=2f2ff0b">
-  <script src="ai-config.js?v=2f2ff0b" defer></script>
-  <script src="app.js?v=2f2ff0b" defer></script>
+  <link rel="stylesheet" href="style.css?v=progress-v1">
+  <script src="ai-config.js?v=progress-v1" defer></script>
+  <script src="app.js?v=progress-v1" defer></script>
 </head>
 <body>
   <div class="app-shell">
@@ -68,7 +68,7 @@
             <span id="course-pill" class="pill">ТВОЙ КУРС</span>
             <h2 id="course-title">Язык</h2>
             <p id="course-description">Короткие уроки и практика каждый день.</p>
-            <button id="continue-button" class="button button-primary" type="button">Начать урок <span aria-hidden="true">→</span></button>
+            <button id="continue-button" class="button button-primary" type="button"><span id="continue-button-label">Начать урок</span> <span aria-hidden="true">→</span></button>
           </div>
           <div class="welcome-art" aria-hidden="true">
             <div class="sun"></div><div class="hill hill-back"></div><div class="hill hill-front"></div>
@@ -107,7 +107,12 @@
 
         <div class="section-heading">
           <div><p class="eyebrow">ТВОЙ КУРС</p><h2 id="path-title">Уроки</h2></div>
-          <span id="progress-label" class="progress-label">0 из 12 уроков</span>
+          <div class="course-progress-summary">
+            <span id="progress-label" class="progress-label">0 из 12 уроков</span>
+            <div id="course-progress-track" class="course-progress-track" role="progressbar" aria-label="Прогресс курса" aria-valuemin="0" aria-valuemax="12" aria-valuenow="0" aria-valuetext="0 из 12 уроков">
+              <span id="course-progress-fill"></span>
+            </div>
+          </div>
         </div>
         <div class="unit-card">
           <div class="unit-header"><div class="unit-icon">01</div><div><h3 id="unit-title">Первые слова</h3><p id="unit-description">Короткие уроки</p></div><span id="unit-tag" class="unit-tag">A1</span></div>

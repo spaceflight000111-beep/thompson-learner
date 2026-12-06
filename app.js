@@ -616,7 +616,12 @@ function showNotice(message) {
 
 function showView(name) {
   Object.entries(views).forEach(([key, element]) => { element.hidden = key !== name; });
-  document.querySelectorAll(".nav-item").forEach((item) => item.classList.toggle("active", item.dataset.view === name));
+  document.querySelectorAll("[data-view]").forEach((item) => {
+    const active = item.dataset.view === name;
+    item.classList.toggle("active", active && item.classList.contains("nav-item"));
+    if (active) item.setAttribute("aria-current", "page");
+    else item.removeAttribute("aria-current");
+  });
   if (name === "learn") renderLessons();
   if (name === "chat") renderChatSelectors();
   if (name === "words") renderWords();
@@ -823,9 +828,35 @@ function renderDailyChallenge() {
 
 function renderStats() {
   const progress = getCourseProgress();
+  const completedCount = progress.completed.length;
+  const nextLessonIndex = getNextLessonIndex(progress);
+  const progressText = `${completedCount} из ${LESSONS.length} уроков`;
   $("#xp-count").textContent = state.xp;
   $("#streak-count").textContent = state.streak;
-  $("#progress-label").textContent = `${progress.completed.length} из ${LESSONS.length} уроков`;
+  $("#progress-label").textContent = progressText;
+  $("#course-progress-track").setAttribute("aria-valuenow", String(completedCount));
+  $("#course-progress-track").setAttribute("aria-valuetext", progressText);
+  $("#course-progress-fill").style.width = `${(completedCount / LESSONS.length) * 100}%`;
+  let continueLabel = "Повторить курс";
+  if (nextLessonIndex !== -1) {
+    continueLabel = completedCount === 0 ? "Начать урок" : `Продолжить · урок ${nextLessonIndex + 1}`;
+  } else if (activeLessonFocus !== "all") {
+    continueLabel = "Сначала пройди предыдущие уроки";
+  }
+  $("#continue-button-label").textContent = continueLabel;
+  $("#continue-button").disabled = nextLessonIndex === -1 && activeLessonFocus !== "all";
+}
+
+function getNextLessonIndex(progress = getCourseProgress()) {
+  const matchesFocus = (lesson) => activeLessonFocus === "all" || lesson.focus === activeLessonFocus;
+  const nextLesson = LESSONS.findIndex((lesson, index) => {
+    const unlocked = index === 0 || progress.completed.includes(index - 1);
+    return matchesFocus(lesson) && unlocked && !progress.completed.includes(index);
+  });
+  if (nextLesson !== -1) return nextLesson;
+  return LESSONS.findIndex((lesson, index) =>
+    matchesFocus(lesson) && (index === 0 || progress.completed.includes(index - 1))
+  );
 }
 
 function applyTheme(theme) {
@@ -1613,16 +1644,8 @@ function initialize() {
   });
   $("#continue-button").addEventListener("click", () => {
     const progress = getCourseProgress();
-    const matchesFocus = (lesson) => activeLessonFocus === "all" || lesson.focus === activeLessonFocus;
-    const nextLesson = LESSONS.findIndex((lesson, index) => {
-      const unlocked = index === 0 || progress.completed.includes(index - 1);
-      return matchesFocus(lesson) && unlocked && !progress.completed.includes(index);
-    });
-    const repeatLesson = LESSONS.findIndex((lesson, index) =>
-      matchesFocus(lesson) && (index === 0 || progress.completed.includes(index - 1))
-    );
-    if (nextLesson !== -1) startLesson(nextLesson);
-    else if (repeatLesson !== -1) startLesson(repeatLesson);
+    const lessonIndex = getNextLessonIndex(progress);
+    if (lessonIndex !== -1) startLesson(lessonIndex);
     else showNotice("Сначала пройди предыдущий урок в разделе «Все».");
   });
   document.querySelectorAll("[data-lesson-focus]").forEach((button) => {
