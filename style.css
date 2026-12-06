@@ -91,7 +91,22 @@ h1 { margin-bottom: 0; font-size: clamp(22px, 2.6vw, 29px); }
 .unit-header h3 { margin: 0 0 3px; font-size: 14px; }
 .unit-header p { margin: 0; color: var(--muted); font-size: 11px; }
 .unit-tag { margin-left: auto; padding: 6px 8px; border-radius: 6px; color: var(--purple); background: #ffeaed; font-size: 9px; font-weight: 800; }
-.lesson-list { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; padding-top: 15px; }
+.lesson-filter { display: flex; flex-wrap: wrap; gap: 6px; padding-top: 12px; }
+.lesson-filter-button {
+  min-height: 31px;
+  padding: 0 11px;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  color: var(--muted);
+  background: #fff;
+  font-size: 10px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background .15s, border-color .15s, color .15s;
+}
+.lesson-filter-button:hover { border-color: #d7b4b8; color: var(--red-dark); }
+.lesson-filter-button.active { border-color: #c91e36; color: #fff; background: #c91e36; }
+.lesson-list { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; padding-top: 12px; }
 .lesson-card { display: flex; min-height: 111px; flex-direction: column; align-items: flex-start; padding: 13px; border: 1px solid var(--line); border-radius: 12px; background: white; text-align: left; cursor: pointer; transition: border-color .15s, transform .15s; }
 .lesson-card:hover:not(:disabled) { transform: translateY(-2px); border-color: #e88491; }
 .lesson-card:disabled { opacity: .56; cursor: not-allowed; }
@@ -507,6 +522,8 @@ h1 { font-size: clamp(22px, 2.2vw, 27px); }
 .unit-header p { font-size: 10px; }
 .unit-tag { padding: 5px 7px; font-size: 9px; }
 .lesson-list { gap: 9px; padding-top: 12px; }
+.lesson-filter { gap: 6px; padding-top: 11px; }
+.lesson-filter-button { min-height: 29px; padding: 0 10px; font-size: 9px; }
 .lesson-card {
   min-height: 91px;
   padding: 11px;
@@ -628,6 +645,8 @@ h1 { font-size: clamp(22px, 2.2vw, 27px); }
   .section-heading h2 { font-size: 18px; }
   .unit-card { padding: 13px; }
   .lesson-list { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .lesson-filter { gap: 5px; }
+  .lesson-filter-button { min-height: 29px; padding: 0 9px; }
   .lesson-card { min-height: 88px; padding: 10px; }
   .lesson-card strong { font-size: 10px; }
   .lesson-card small { font-size: 9px; line-height: 1.35; }

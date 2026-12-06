@@ -13,12 +13,12 @@ Open `index.html` in a modern browser. No build step or dependencies are require
 ## Included
 
 - Ten language options, five CEFR-style levels for non-Chinese languages, and six HSK levels for Mandarin
-- Six progressive lessons per course: vocabulary, contextual phrases, listening, word order, reading, and review
+- Twelve progressive lessons per course, filterable by vocabulary, phrases, listening, reading, and writing
 - Level-specific vocabulary and exercise difficulty, including HSK 1–6
 - Mandarin Hanzi selection exercises with pinyin hints instead of typing
 - Topic-based English conversation practice with typed replies, browser speech recognition, and speech synthesis with selectable English voices, adjustable speed, and auto-play
 - A rotating English phrase of the day with a translation, usage tip, and listen button
-- Switchable light and dark themes, saved in the browser, with seasonal winter snowfall (December–February)
+- Switchable light and dark themes, saved in the browser, with animated, rotating snowflakes in winter (December–February)
 - Conversation practice has a scripted mode and can connect to a generative AI service through a separately deployed Cloudflare Worker
 - XP, a daily streak, hearts, lesson unlocks, and per-course progress
 - A saved vocabulary list and progress profile

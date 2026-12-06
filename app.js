@@ -389,12 +389,18 @@ const HSK_LEVELS = [
 const LEVELS = [...STANDARD_LEVELS, ...HSK_LEVELS];
 
 const LESSONS = [
-  { title: "Новые слова", description: "Слова и значения", icon: "✦" },
-  { title: "Фразы в контексте", description: "Подбери фразу", icon: "▤" },
-  { title: "Аудирование", description: "Слушай и выбирай", icon: "◖" },
-  { title: "Собери фразу", description: "Порядок слов", icon: "↔" },
-  { title: "Чтение и смысл", description: "Короткий текст", icon: "▧" },
-  { title: "Итоговая практика", description: "Повтори тему", icon: "◎" }
+  { title: "Новые слова", description: "Слова и значения", icon: "✦", focus: "words" },
+  { title: "Фразы в контексте", description: "Подбери фразу", icon: "▤", focus: "phrases" },
+  { title: "Аудирование", description: "Слушай и выбирай", icon: "◖", focus: "listening" },
+  { title: "Собери фразу", description: "Порядок слов", icon: "↔", focus: "phrases" },
+  { title: "Чтение и смысл", description: "Короткий текст", icon: "▧", focus: "reading" },
+  { title: "Повтори пройденное", description: "Смешанная практика", icon: "◎", focus: "review" },
+  { title: "Слова на практике", description: "Закрепи новые слова", icon: "✦", focus: "words" },
+  { title: "Полезные фразы", description: "Выбери подходящий ответ", icon: "▤", focus: "phrases" },
+  { title: "Узнай на слух", description: "Слушай и отвечай", icon: "◖", focus: "listening" },
+  { title: "Напиши ответ", description: "Вспомни слово сам", icon: "✎", focus: "writing" },
+  { title: "Прочитай и пойми", description: "Текст на изучаемом языке", icon: "▧", focus: "reading" },
+  { title: "Финальная практика", description: "Проверь, что запомнил", icon: "◎", focus: "review" }
 ];
 const CHAT_LEVELS = [
   { id: "beginner", name: "Beginner", promptStyle: 0 },
@@ -473,6 +479,7 @@ const LEGACY_KEY = "lingua-trail-progress-v1";
 const defaultState = { xp: 0, streak: 0, lastStudyDate: null, currentLanguage: "en", currentLevel: "beginner", theme: "light", speechVoiceURI: "", speechRate: 0.9, autoSpeak: true, courses: {} };
 let state = loadState();
 let activeLesson = 0;
+let activeLessonFocus = "all";
 let questionIndex = 0;
 let activeQuestions = [];
 let selectedAnswer = null;
@@ -662,6 +669,23 @@ function getLessonMode(level, lessonIndex, questionIndex) {
     if (modeLevel === "elementary" || modeLevel === "pre-intermediate") return ["context", "choice", "context", "choice", "context"][questionIndex];
     return ["reading", "context", "reading", "choice", "reading"][questionIndex];
   }
+  if (lessonIndex === 6) {
+    if (modeLevel === "beginner") return ["choice", "choice", "listen", "choice", "choice"][questionIndex];
+    return ["choice", "context", "type", "choice", "type"][questionIndex];
+  }
+  if (lessonIndex === 7) {
+    if (modeLevel === "beginner") return ["choice", "context", "choice", "choice", "context"][questionIndex];
+    return ["context", "reorder", "context", "choice", "reorder"][questionIndex];
+  }
+  if (lessonIndex === 8) return ["listen", "listen", "choice", "listen", "listen"][questionIndex];
+  if (lessonIndex === 9) {
+    if (modeLevel === "beginner") return ["choice", "type", "choice", "type", "choice"][questionIndex];
+    return ["type", "context", "type", "reading", "type"][questionIndex];
+  }
+  if (lessonIndex === 10) {
+    if (modeLevel === "beginner") return ["choice", "context", "choice", "context", "choice"][questionIndex];
+    return ["reading", "context", "reading", "choice", "reading"][questionIndex];
+  }
   return level.modes[(questionIndex + lessonIndex) % level.modes.length];
 }
 
@@ -712,8 +736,8 @@ function renderCourseInfo() {
   $("#course-description").textContent = `${level.name} · короткие уроки по уровню.`;
   $("#course-pill").textContent = level.tag;
   $("#path-title").textContent = `${language.name} · ${level.name}`;
-  $("#unit-title").textContent = LESSONS[0].title;
-  $("#unit-description").textContent = "Короткие уроки";
+  $("#unit-title").textContent = "Уроки курса";
+  $("#unit-description").textContent = "Выбери урок";
   $("#unit-tag").textContent = level.tag;
   $("#level-description").textContent = level.detail;
   $("#profile-course").textContent = `${level.name} · ${language.name}`;
@@ -757,6 +781,45 @@ function isWinterSeason(date = new Date()) {
   return month === 11 || month === 0 || month === 1;
 }
 
+function drawSnowflake(context, flake) {
+  const { size, type, opacity } = flake;
+  context.save();
+  context.translate(flake.x, flake.y);
+  context.rotate(flake.rotation);
+  context.globalAlpha = opacity;
+
+  if (type === 0) {
+    context.beginPath();
+    context.arc(0, 0, size * 0.34, 0, Math.PI * 2);
+    context.fill();
+    context.restore();
+    return;
+  }
+
+  context.lineWidth = Math.max(0.7, size * 0.17);
+  context.lineCap = "round";
+  for (let arm = 0; arm < 6; arm += 1) {
+    context.save();
+    context.rotate((Math.PI / 3) * arm);
+    context.beginPath();
+    context.moveTo(0, 0);
+    context.lineTo(0, -size);
+    context.moveTo(0, -size * 0.55);
+    context.lineTo(-size * 0.25, -size * 0.76);
+    context.moveTo(0, -size * 0.55);
+    context.lineTo(size * 0.25, -size * 0.76);
+    if (type === 2) {
+      context.moveTo(0, -size * 0.78);
+      context.lineTo(-size * 0.16, -size * 0.94);
+      context.moveTo(0, -size * 0.78);
+      context.lineTo(size * 0.16, -size * 0.94);
+    }
+    context.stroke();
+    context.restore();
+  }
+  context.restore();
+}
+
 function initializeSeasonalSnow() {
   const canvas = $("#seasonal-snow");
   if (!isWinterSeason() || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
@@ -780,10 +843,14 @@ function initializeSeasonalSnow() {
       flakes.push({
         x: Math.random() * width,
         y: Math.random() * height,
-        radius: 1 + Math.random() * 2.2,
-        speed: 0.45 + Math.random() * 1.1,
-        drift: (Math.random() - 0.5) * 0.7,
-        phase: Math.random() * Math.PI * 2
+        size: 2 + Math.random() * 2.6,
+        type: Math.floor(Math.random() * 3),
+        opacity: 0.4 + Math.random() * 0.4,
+        speed: 0.3 + Math.random() * 0.85,
+        drift: (Math.random() - 0.5) * 0.55,
+        phase: Math.random() * Math.PI * 2,
+        rotation: Math.random() * Math.PI * 2,
+        spin: (Math.random() - 0.5) * 0.012
       });
     }
     flakes.length = Math.min(flakes.length, targetCount);
@@ -793,20 +860,20 @@ function initializeSeasonalSnow() {
     if (timestamp - previousFrame >= 32) {
       previousFrame = timestamp;
       context.clearRect(0, 0, width, height);
-      context.fillStyle = document.body.dataset.theme === "dark" ? "rgba(255,255,255,0.4)" : "rgba(92,126,160,0.25)";
+      context.fillStyle = document.body.dataset.theme === "dark" ? "#fff" : "#6e91b4";
+      context.strokeStyle = context.fillStyle;
       flakes.forEach((flake) => {
         flake.phase += 0.012;
         flake.x += flake.drift + Math.sin(flake.phase) * 0.25;
         flake.y += flake.speed;
-        if (flake.y > height + flake.radius) {
-          flake.y = -flake.radius;
+        flake.rotation += flake.spin;
+        if (flake.y > height + flake.size) {
+          flake.y = -flake.size;
           flake.x = Math.random() * width;
         }
-        if (flake.x < -5) flake.x = width + 5;
-        if (flake.x > width + 5) flake.x = -5;
-        context.beginPath();
-        context.arc(flake.x, flake.y, flake.radius, 0, Math.PI * 2);
-        context.fill();
+        if (flake.x < -flake.size) flake.x = width + flake.size;
+        if (flake.x > width + flake.size) flake.x = -flake.size;
+        drawSnowflake(context, flake);
       });
     }
     window.requestAnimationFrame(draw);
@@ -821,6 +888,7 @@ function renderLessons() {
   const progress = getCourseProgress();
   list.replaceChildren();
   LESSONS.forEach((lesson, index) => {
+    if (activeLessonFocus !== "all" && lesson.focus !== activeLessonFocus) return;
     const complete = progress.completed.includes(index);
     const unlocked = index === 0 || progress.completed.includes(index - 1);
     const card = document.createElement("button");
@@ -1481,8 +1549,28 @@ function initialize() {
   });
   $("#continue-button").addEventListener("click", () => {
     const progress = getCourseProgress();
-    const nextLesson = LESSONS.findIndex((_, index) => !progress.completed.includes(index));
-    startLesson(nextLesson === -1 ? 0 : nextLesson);
+    const matchesFocus = (lesson) => activeLessonFocus === "all" || lesson.focus === activeLessonFocus;
+    const nextLesson = LESSONS.findIndex((lesson, index) => {
+      const unlocked = index === 0 || progress.completed.includes(index - 1);
+      return matchesFocus(lesson) && unlocked && !progress.completed.includes(index);
+    });
+    const repeatLesson = LESSONS.findIndex((lesson, index) =>
+      matchesFocus(lesson) && (index === 0 || progress.completed.includes(index - 1))
+    );
+    if (nextLesson !== -1) startLesson(nextLesson);
+    else if (repeatLesson !== -1) startLesson(repeatLesson);
+    else showNotice("Сначала пройди предыдущий урок в разделе «Все».");
+  });
+  document.querySelectorAll("[data-lesson-focus]").forEach((button) => {
+    button.addEventListener("click", () => {
+      activeLessonFocus = button.dataset.lessonFocus;
+      document.querySelectorAll("[data-lesson-focus]").forEach((filter) => {
+        const selected = filter === button;
+        filter.classList.toggle("active", selected);
+        filter.setAttribute("aria-pressed", String(selected));
+      });
+      renderLessons();
+    });
   });
   $("#exit-lesson").addEventListener("click", () => showView("learn"));
   $("#check-answer").addEventListener("click", checkAnswer);

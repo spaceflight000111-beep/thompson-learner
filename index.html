@@ -94,10 +94,19 @@
 
         <div class="section-heading">
           <div><p class="eyebrow">ТВОЙ КУРС</p><h2 id="path-title">Уроки</h2></div>
-          <span id="progress-label" class="progress-label">0 из 6 уроков</span>
+          <span id="progress-label" class="progress-label">0 из 12 уроков</span>
         </div>
         <div class="unit-card">
           <div class="unit-header"><div class="unit-icon">01</div><div><h3 id="unit-title">Первые слова</h3><p id="unit-description">Короткие уроки</p></div><span id="unit-tag" class="unit-tag">A1</span></div>
+          <div class="lesson-filter" role="group" aria-label="Фокус уроков">
+            <button type="button" class="lesson-filter-button active" data-lesson-focus="all" aria-pressed="true">Все</button>
+            <button type="button" class="lesson-filter-button" data-lesson-focus="words" aria-pressed="false">Слова</button>
+            <button type="button" class="lesson-filter-button" data-lesson-focus="phrases" aria-pressed="false">Фразы</button>
+            <button type="button" class="lesson-filter-button" data-lesson-focus="listening" aria-pressed="false">На слух</button>
+            <button type="button" class="lesson-filter-button" data-lesson-focus="reading" aria-pressed="false">Чтение</button>
+            <button type="button" class="lesson-filter-button" data-lesson-focus="writing" aria-pressed="false">Письмо</button>
+            <button type="button" class="lesson-filter-button" data-lesson-focus="review" aria-pressed="false">Повтор</button>
+          </div>
           <div class="lesson-list" id="lesson-list"></div>
         </div>
         <aside class="school-info" aria-label="Информация о Thompson School">
@@ -158,7 +167,7 @@
         </div>
         <div class="profile-stats">
           <div class="metric-card"><strong id="profile-xp">0</strong><span>XP</span></div>
-          <div class="metric-card"><strong id="profile-lessons">0 / 6</strong><span>уроков</span></div>
+          <div class="metric-card"><strong id="profile-lessons">0 / 12</strong><span>уроков</span></div>
           <div class="metric-card"><strong id="profile-streak">0</strong><span>дней подряд</span></div>
         </div>
       </section>
