@@ -389,12 +389,12 @@ const HSK_LEVELS = [
 const LEVELS = [...STANDARD_LEVELS, ...HSK_LEVELS];
 
 const LESSONS = [
-  { title: "Новые слова", description: "Знакомство с лексикой", icon: "✦" },
-  { title: "Фразы в контексте", description: "Пойми слово в предложении", icon: "▤" },
-  { title: "Аудирование", description: "Слушай и выбирай ответ", icon: "◖" },
-  { title: "Собери фразу", description: "Поставь слова в нужном порядке", icon: "↔" },
-  { title: "Чтение и смысл", description: "Прочитай предложение и найди ответ", icon: "▧" },
-  { title: "Итоговая практика", description: "Смешанные задания по уровню", icon: "◎" }
+  { title: "Новые слова", description: "Слова и значения", icon: "✦" },
+  { title: "Фразы в контексте", description: "Подбери фразу", icon: "▤" },
+  { title: "Аудирование", description: "Слушай и выбирай", icon: "◖" },
+  { title: "Собери фразу", description: "Порядок слов", icon: "↔" },
+  { title: "Чтение и смысл", description: "Короткий текст", icon: "▧" },
+  { title: "Итоговая практика", description: "Повтори тему", icon: "◎" }
 ];
 const CHAT_LEVELS = [
   { id: "beginner", name: "Beginner", promptStyle: 0 },
@@ -708,16 +708,16 @@ function renderCourseInfo() {
   $("#sidebar-flag").textContent = language.flag;
   $("#sidebar-language").textContent = language.name;
   $("#sidebar-level").textContent = level.name;
-  $("#course-title").textContent = `${language.name} — шаг за шагом`;
-  $("#course-description").textContent = `Практикуй ${language.name.toLowerCase()}: короткие задания под уровень ${level.name}.`;
-  $("#course-pill").textContent = `МАРШРУТ · ${level.tag}`;
-  $("#path-title").textContent = `${language.name}: ${level.name}`;
+  $("#course-title").textContent = language.name;
+  $("#course-description").textContent = `${level.name} · короткие уроки по уровню.`;
+  $("#course-pill").textContent = level.tag;
+  $("#path-title").textContent = `${language.name} · ${level.name}`;
   $("#unit-title").textContent = LESSONS[0].title;
-  $("#unit-description").textContent = level.detail;
+  $("#unit-description").textContent = "Короткие уроки";
   $("#unit-tag").textContent = level.tag;
   $("#level-description").textContent = level.detail;
   $("#profile-course").textContent = `${level.name} · ${language.name}`;
-  $("#words-description").textContent = `Слова из курса «${language.name} · ${level.name}».`;
+  $("#words-description").textContent = `${language.name} · ${level.name}`;
   renderStats();
 }
 
@@ -775,7 +775,7 @@ function initializeSeasonalSnow() {
     canvas.style.width = `${width}px`;
     canvas.style.height = `${height}px`;
     context.setTransform(ratio, 0, 0, ratio, 0, 0);
-    const targetCount = Math.min(64, Math.max(24, Math.round(width / 18)));
+    const targetCount = Math.min(42, Math.max(16, Math.round(width / 26)));
     while (flakes.length < targetCount) {
       flakes.push({
         x: Math.random() * width,
@@ -793,7 +793,7 @@ function initializeSeasonalSnow() {
     if (timestamp - previousFrame >= 32) {
       previousFrame = timestamp;
       context.clearRect(0, 0, width, height);
-      context.fillStyle = document.body.dataset.theme === "dark" ? "rgba(255,255,255,0.72)" : "rgba(92,126,160,0.48)";
+      context.fillStyle = document.body.dataset.theme === "dark" ? "rgba(255,255,255,0.4)" : "rgba(92,126,160,0.25)";
       flakes.forEach((flake) => {
         flake.phase += 0.012;
         flake.x += flake.drift + Math.sin(flake.phase) * 0.25;
@@ -843,7 +843,7 @@ function renderWords() {
   if (!words.length) {
     const empty = document.createElement("p");
     empty.className = "empty-state";
-    empty.textContent = "Пройди первый урок — здесь появятся знакомые тебе слова.";
+    empty.textContent = "Здесь появятся слова из уроков.";
     list.append(empty);
     return;
   }
@@ -1361,8 +1361,8 @@ function startChat() {
   renderChatSuggestions(activeChatTopic);
   const endpoint = getAIChatEndpoint();
   $("#chat-notice").innerHTML = endpoint
-    ? "<strong>ИИ-практика:</strong> подключён ИИ-тренер. Он поддерживает разговор и помогает практиковать английский."
-    : "<strong>AI-практика:</strong> тематический тренажёр работает с подготовленными репликами, пока не настроен ИИ-сервер. Голосовой ввод зависит от поддержки браузера.";
+    ? "<strong>ИИ включён.</strong> Практикуй английский в диалоге."
+    : "<strong>Тренажёр.</strong> Подключение ИИ пока не настроено.";
   if (endpoint) {
     $("#chat-status").textContent = `Подключаем ИИ-тренера · ${level.name}…`;
     setChatBusy(true);
@@ -1371,7 +1371,7 @@ function startChat() {
     $("#chat-input").disabled = false;
     $("#chat-mic-button").disabled = false;
     $("#chat-send-button").disabled = true;
-    $("#chat-status").textContent = `Диалог начат · ${level.name}`;
+    $("#chat-status").textContent = `Диалог · ${level.name}`;
     appendChatMessage("assistant", `Hi! Let's practice English. ${activeChatTopic.questions[level.promptStyle][0]}`);
   }
   $("#chat-input").focus();
@@ -1396,7 +1396,7 @@ function sendChatMessage(text) {
     ? "Nice start! Try adding one more detail. "
     : "Good answer! Let's keep going. ";
   appendChatMessage("assistant", `${encouragement}${nextQuestion}`);
-  $("#chat-status").textContent = "Тренажёр задаёт следующий вопрос. Попробуй ответить полным предложением.";
+  $("#chat-status").textContent = "Следующий вопрос готов.";
 }
 
 function startVoiceInput() {
