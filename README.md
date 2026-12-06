@@ -18,6 +18,7 @@ Open `index.html` in a modern browser. No build step or dependencies are require
 - Mandarin Hanzi selection exercises with pinyin hints instead of typing
 - Topic-based English conversation practice with typed replies, browser speech recognition, and speech synthesis with selectable English voices, adjustable speed, and auto-play
 - A rotating English phrase of the day with a translation, usage tip, and listen button
+- A daily vocabulary question for the selected language and level, with a one-time 5 XP reward
 - Switchable light and dark themes, saved in the browser, with animated, rotating snowflakes in winter (December–February)
 - Conversation practice has a scripted mode and can connect to a generative AI service through a separately deployed Cloudflare Worker
 - XP, a daily streak, hearts, lesson unlocks, and per-course progress

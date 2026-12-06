@@ -690,3 +690,49 @@ h1 { font-size: clamp(22px, 2.2vw, 27px); }
   .school-logo { flex-basis: 76px; }
   .school-info { gap: 8px; padding: 10px; }
 }
+
+.daily-challenge {
+  margin-top: 10px;
+  padding: 15px 16px;
+  border: 1px solid var(--line);
+  border-radius: 11px;
+  background: #fff;
+}
+.daily-challenge-heading { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.daily-challenge-heading .eyebrow { margin: 0 0 3px; color: var(--red-dark); font-size: 9px; }
+.daily-challenge-heading h2 { margin: 0; font-size: 16px; }
+.challenge-reward { padding: 6px 9px; border-radius: 7px; color: #875713; background: #fff4d9; font-size: 10px; font-weight: 800; }
+.daily-challenge-question { margin: 12px 0 9px; font-size: 13px; font-weight: 700; }
+.daily-challenge-options { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; }
+.daily-challenge-option {
+  min-height: 38px;
+  padding: 8px 11px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  color: var(--ink);
+  background: var(--cream);
+  font: inherit;
+  font-size: 11px;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color .15s, background .15s;
+}
+.daily-challenge-option:hover:not(:disabled) { border-color: #d7b4b8; background: #fff8f8; }
+.daily-challenge-option.incorrect { color: #a64250; border-color: #ef8493; background: #fff0f2; }
+.daily-challenge-option.correct { color: #18764f; border-color: #54bd8e; background: #f1fbf6; }
+.daily-challenge-option:disabled { cursor: default; }
+.daily-challenge-feedback { min-height: 15px; margin: 8px 0 0; color: var(--muted); font-size: 10px; }
+.daily-challenge-feedback.success { color: #18764f; font-weight: 700; }
+[data-theme="dark"] .daily-challenge { background: #242321; }
+[data-theme="dark"] .daily-challenge-option { color: var(--ink); background: #1d1c1a; }
+[data-theme="dark"] .daily-challenge-option:hover:not(:disabled) { background: #302326; }
+[data-theme="dark"] .daily-challenge-option.incorrect { color: #ffc0c7; background: #382428; }
+[data-theme="dark"] .daily-challenge-option.correct { color: #a7ebc7; background: #1d3028; }
+[data-theme="dark"] .daily-challenge-feedback.success { color: #a7ebc7; }
+
+@media (max-width: 760px) {
+  .daily-challenge { padding: 13px; }
+  .daily-challenge-heading h2 { font-size: 15px; }
+  .daily-challenge-question { font-size: 12px; }
+  .daily-challenge-option { min-height: 40px; padding: 8px; font-size: 10px; }
+}

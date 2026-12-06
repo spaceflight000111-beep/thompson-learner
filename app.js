@@ -476,7 +476,7 @@ const DAILY_PHRASES = [
 ];
 const STORAGE_KEY = "lingua-trail-progress-v2";
 const LEGACY_KEY = "lingua-trail-progress-v1";
-const defaultState = { xp: 0, streak: 0, lastStudyDate: null, currentLanguage: "en", currentLevel: "beginner", theme: "light", speechVoiceURI: "", speechRate: 0.9, autoSpeak: true, courses: {} };
+const defaultState = { xp: 0, streak: 0, lastStudyDate: null, completedChallenges: [], currentLanguage: "en", currentLevel: "beginner", theme: "light", speechVoiceURI: "", speechRate: 0.9, autoSpeak: true, courses: {} };
 let state = loadState();
 let activeLesson = 0;
 let activeLessonFocus = "all";
@@ -510,6 +510,9 @@ function loadState() {
         ...saved,
         xp: Number.isFinite(saved.xp) ? Math.max(0, saved.xp) : 0,
         streak: Number.isFinite(saved.streak) ? Math.max(0, saved.streak) : 0,
+        completedChallenges: Array.isArray(saved.completedChallenges)
+          ? saved.completedChallenges.filter((id) => typeof id === "string").slice(-30)
+          : [],
         speechRate: Number.isFinite(saved.speechRate) ? Math.min(1.15, Math.max(0.7, saved.speechRate)) : defaultState.speechRate,
         speechVoiceURI: typeof saved.speechVoiceURI === "string" ? saved.speechVoiceURI : "",
         autoSpeak: typeof saved.autoSpeak === "boolean" ? saved.autoSpeak : defaultState.autoSpeak,
@@ -743,6 +746,7 @@ function renderCourseInfo() {
   $("#profile-course").textContent = `${level.name} · ${language.name}`;
   $("#words-description").textContent = `${language.name} · ${level.name}`;
   renderStats();
+  renderDailyChallenge();
 }
 
 function renderDailyPhrase() {
@@ -755,6 +759,66 @@ function renderDailyPhrase() {
   $("#daily-phrase-translation").textContent = phrase.translation;
   $("#daily-phrase-example").textContent = phrase.example;
   $("#daily-phrase-speak").onclick = () => speak(phrase.phrase, "en-US");
+}
+
+function getDailyChallengeId() {
+  return `${getLocalDateKey(new Date())}:${getCourseKey()}`;
+}
+
+function renderDailyChallenge() {
+  const bank = getTerms();
+  if (!bank.length) return;
+
+  const today = getLocalDateKey(new Date());
+  const dayNumber = Math.floor(Date.UTC(
+    Number(today.slice(0, 4)),
+    Number(today.slice(5, 7)) - 1,
+    Number(today.slice(8, 10))
+  ) / 86400000);
+  const answer = bank[dayNumber % bank.length];
+  const choices = shuffle([
+    answer,
+    ...shuffle(bank.filter((entry) => entry.word !== answer.word)).slice(0, 3)
+  ]);
+  const options = $("#daily-challenge-options");
+  const feedback = $("#daily-challenge-feedback");
+  const alreadyComplete = state.completedChallenges.includes(getDailyChallengeId());
+
+  $("#daily-challenge-question").textContent = `Что означает «${answer.word}»?`;
+  options.replaceChildren();
+  feedback.textContent = alreadyComplete ? "Готово на сегодня · +5 XP уже получены." : "";
+  feedback.classList.toggle("success", alreadyComplete);
+
+  choices.forEach((entry) => {
+    const option = document.createElement("button");
+    option.type = "button";
+    option.className = "daily-challenge-option";
+    option.textContent = entry.translation;
+    option.disabled = alreadyComplete;
+    option.addEventListener("click", () => {
+      if (state.completedChallenges.includes(getDailyChallengeId())) return;
+      if (entry.word !== answer.word) {
+        feedback.textContent = "Не совсем. Попробуй ещё раз.";
+        feedback.classList.remove("success");
+        option.classList.add("incorrect");
+        option.disabled = true;
+        return;
+      }
+
+      state.completedChallenges.push(getDailyChallengeId());
+      state.completedChallenges = state.completedChallenges.slice(-30);
+      state.xp += 5;
+      saveState();
+      options.querySelectorAll("button").forEach((button) => {
+        button.disabled = true;
+        if (button === option) button.classList.add("correct");
+      });
+      feedback.textContent = "Верно! +5 XP";
+      feedback.classList.add("success");
+      renderStats();
+    });
+    options.append(option);
+  });
 }
 
 function renderStats() {
