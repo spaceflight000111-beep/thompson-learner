@@ -721,8 +721,13 @@ h1 { font-size: clamp(22px, 2.2vw, 27px); }
 [data-theme="dark"] .nav-item { color: #c7c2bb; }
 [data-theme="dark"] .nav-item.active { color: #ff9aa6; background: #382326; }
 [data-theme="dark"] .course-controls select { color: var(--ink); border-color: var(--line); background: #242321; }
-[data-theme="dark"] .welcome-card { color: var(--ink); background: #292725; }
-[data-theme="dark"] .welcome-copy p { color: #c1bdb7; }
+[data-theme="dark"] .welcome-card {
+  color: #fff;
+  border: 2px solid #ed3048;
+  background: linear-gradient(135deg, #e72a45 0%, #c42037 58%, #9f172b 100%);
+  box-shadow: 0 16px 38px rgba(196, 34, 54, 0.28);
+}
+[data-theme="dark"] .welcome-copy p { color: rgba(255, 255, 255, 0.82); }
 [data-theme="dark"] .lesson-card { background: #242321; }
 [data-theme="dark"] .lesson-card.done { background: #1d3028; }
 [data-theme="dark"] .school-info { background: #242321; }
@@ -1025,20 +1030,20 @@ body {
   position: relative;
   isolation: isolate;
   z-index: 2;
-  border: 1px solid rgba(255, 255, 255, 0.18);
+  color: var(--ink);
+  border: 2px solid #1c1b1a;
   border-radius: 22px;
-  background:
-    linear-gradient(135deg, #e72a45 0%, #c42037 58%, #9f172b 100%);
-  box-shadow: var(--shadow-elevated);
+  background: #fff;
+  box-shadow: 0 16px 38px rgba(31, 31, 31, 0.10);
 }
 .welcome-copy { padding: 31px 36px; }
 .welcome-copy h2 { letter-spacing: -1.2px; }
-.welcome-copy p { color: rgba(255, 255, 255, 0.82); }
+.welcome-copy p { color: #6f6962; }
 .welcome-copy .button {
   min-height: 44px;
-  color: var(--red-dark);
-  background: #fff;
-  box-shadow: 0 8px 18px rgba(83, 12, 27, 0.18);
+  color: #fff;
+  background: var(--purple);
+  box-shadow: 0 8px 18px rgba(196, 34, 54, 0.20);
 }
 .welcome-copy .button:hover:not(:disabled) {
   color: #fff;
@@ -1046,7 +1051,9 @@ body {
   box-shadow: 0 10px 22px rgba(83, 12, 27, 0.25);
 }
 .pill {
-  background: rgba(255, 255, 255, 0.08);
+  color: var(--red-dark);
+  border-color: #efc3ca;
+  background: #fff1f3;
   backdrop-filter: blur(8px);
 }
 .welcome-art {
@@ -1180,6 +1187,11 @@ body {
 [data-theme="dark"] .daily-phrase { background: linear-gradient(135deg, #242321, #25272a); }
 [data-theme="dark"] .daily-challenge { background: linear-gradient(135deg, #242321, #292426); }
 [data-theme="dark"] .welcome-copy .button { color: var(--red-dark); background: #fff; }
+[data-theme="dark"] .pill {
+  color: #fff;
+  border-color: rgba(255, 255, 255, 0.45);
+  background: rgba(255, 255, 255, 0.10);
+}
 
 [data-theme="dark"] .language-picker-button,
 [data-theme="dark"] .language-picker-menu { background: #242321; }
