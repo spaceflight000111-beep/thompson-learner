@@ -6,9 +6,9 @@
   <meta name="theme-color" content="#faf8f5">
   <meta name="description" content="Короткие уроки и практика языков с Thompson Learner.">
   <title>Thompson Learner — языковая практика</title>
-  <link rel="stylesheet" href="style.css?v=theme-widget-v3">
-  <script src="ai-config.js?v=theme-widget-v3" defer></script>
-  <script src="app.js?v=theme-widget-v3" defer></script>
+  <link rel="stylesheet" href="style.css?v=profile-v1">
+  <script src="ai-config.js?v=profile-v1" defer></script>
+  <script src="app.js?v=profile-v1" defer></script>
 </head>
 <body>
   <div class="app-shell">
@@ -260,6 +260,27 @@
           <div class="metric-card"><strong id="profile-lessons">0 / 12</strong><span>уроков</span></div>
           <div class="metric-card"><strong id="profile-streak">0</strong><span>дней подряд</span></div>
         </div>
+        <div class="profile-overview">
+          <article class="profile-stat-card profile-stat-today">
+            <span class="profile-stat-icon" aria-hidden="true">◷</span>
+            <div><p id="profile-today-label">СЕГОДНЯ</p><strong id="profile-today-time">0 мин</strong><small id="profile-today-status">Ещё не занимался</small></div>
+          </article>
+          <article class="profile-stat-card profile-stat-streak">
+            <span class="profile-stat-icon" aria-hidden="true">↗</span>
+            <div><p id="profile-streak-label">ДНЕЙ ПОДРЯД</p><strong id="profile-streak-big">0</strong><small id="profile-streak-status">Начни серию занятий</small></div>
+          </article>
+          <article class="profile-stat-card profile-stat-words">
+            <span class="profile-stat-icon" aria-hidden="true">Aa</span>
+            <div><p id="profile-words-label">ВЫУЧЕНО СЛОВ</p><strong id="profile-words-count">0</strong><small id="profile-words-status">Продолжай уроки</small></div>
+          </article>
+        </div>
+        <article class="profile-week-card">
+          <div class="profile-week-heading">
+            <div><p class="eyebrow" id="profile-week-label">АКТИВНОСТЬ</p><h3 id="profile-week-title">За последние 7 дней</h3></div>
+            <strong id="profile-week-total">0 мин</strong>
+          </div>
+          <div id="profile-week-chart" class="profile-week-chart" aria-label="Активность за неделю"></div>
+        </article>
       </section>
 
       <section id="lesson-view" class="view lesson-view" hidden>

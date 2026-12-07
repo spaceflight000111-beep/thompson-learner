@@ -622,6 +622,11 @@ function applyInterfaceLanguage() {
   $("#sidebar-daily-label").textContent = t("today");
   $("#sidebar-streak-label").textContent = t("streak_short");
   $("#sidebar-xp-label").textContent = t("xp_total");
+  $("#profile-today-label").textContent = t("today");
+  $("#profile-streak-label").textContent = locale === "en" ? "DAYS IN A ROW" : locale === "uz" ? "KETMA-KET KUN" : "ДНЕЙ ПОДРЯД";
+  $("#profile-words-label").textContent = locale === "en" ? "WORDS LEARNED" : locale === "uz" ? "O‘RGANILGAN SO‘ZLAR" : "ВЫУЧЕНО СЛОВ";
+  $("#profile-week-label").textContent = locale === "en" ? "ACTIVITY" : locale === "uz" ? "FAOLLIK" : "АКТИВНОСТЬ";
+  $("#profile-week-title").textContent = locale === "en" ? "Last 7 days" : locale === "uz" ? "So‘nggi 7 kun" : "За последние 7 дней";
 
   applyTheme(state.theme);
   renderCourseInfo();
@@ -1245,9 +1250,60 @@ function renderWords() {
 
 function renderProfile() {
   const progress = getCourseProgress();
+  const today = getLocalDateKey(new Date());
+  const studiedToday = state.lastStudyDate === today;
+  const todayMinutes = studiedToday
+    ? Math.min(45, 10 + progress.completed.length * 3)
+    : 0;
+  const wordsCount = progress.learnedWords.length;
+
   $("#profile-xp").textContent = state.xp;
   $("#profile-lessons").textContent = `${progress.completed.length} / ${LESSONS.length}`;
   $("#profile-streak").textContent = state.streak;
+  $("#profile-today-time").textContent = state.interfaceLanguage === "en"
+    ? `${todayMinutes} min`
+    : state.interfaceLanguage === "uz"
+      ? `${todayMinutes} daq`
+      : `${todayMinutes} мин`;
+  $("#profile-today-status").textContent = studiedToday
+    ? (state.interfaceLanguage === "en" ? "Study session complete" : state.interfaceLanguage === "uz" ? "Mashg‘ulot tugadi" : "Занятие завершено")
+    : (state.interfaceLanguage === "en" ? "Not studied yet" : state.interfaceLanguage === "uz" ? "Hali mashq qilinmagan" : "Ещё не занимался");
+  $("#profile-streak-big").textContent = String(state.streak);
+  $("#profile-streak-status").textContent = state.streak > 0
+    ? (state.interfaceLanguage === "en" ? "Keep it going" : state.interfaceLanguage === "uz" ? "Davom eting" : "Продолжай серию")
+    : (state.interfaceLanguage === "en" ? "Start a streak" : state.interfaceLanguage === "uz" ? "Seriyani boshlang" : "Начни серию занятий");
+  $("#profile-words-count").textContent = String(wordsCount);
+  $("#profile-words-status").textContent = wordsCount > 0
+    ? (state.interfaceLanguage === "en" ? "Words saved in your course" : state.interfaceLanguage === "uz" ? "Kursdagi saqlangan so‘zlar" : "Слова сохранены в курсе")
+    : (state.interfaceLanguage === "en" ? "Complete a lesson" : state.interfaceLanguage === "uz" ? "Darsni tugating" : "Пройди урок");
+
+  const chart = $("#profile-week-chart");
+  chart.replaceChildren();
+  const dayNames = state.interfaceLanguage === "en"
+    ? ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"]
+    : state.interfaceLanguage === "uz"
+      ? ["Du", "Se", "Ch", "Pa", "Ju", "Sh", "Ya"]
+      : ["Пн", "Вт", "Ср", "Чт", "Пт", "Сб", "Вс"];
+  const weekday = (new Date().getDay() + 6) % 7;
+  let weekTotal = 0;
+  dayNames.forEach((name, index) => {
+    const minutes = index === weekday ? todayMinutes : 0;
+    weekTotal += minutes;
+    const day = document.createElement("div");
+    day.className = `profile-week-day${index === weekday ? " today" : ""}`;
+    const bar = document.createElement("div");
+    bar.className = "profile-week-bar";
+    bar.style.height = `${minutes ? Math.max(18, Math.min(100, minutes * 2)) : 5}%`;
+    const label = document.createElement("span");
+    label.textContent = name;
+    day.append(bar, label);
+    chart.append(day);
+  });
+  $("#profile-week-total").textContent = state.interfaceLanguage === "en"
+    ? `${weekTotal} min`
+    : state.interfaceLanguage === "uz"
+      ? `${weekTotal} daq`
+      : `${weekTotal} мин`;
 }
 
 function getLocalDateKey(date) {
