@@ -6,9 +6,9 @@
   <meta name="theme-color" content="#faf8f5">
   <meta name="description" content="Короткие уроки и практика языков с Thompson Learner.">
   <title>Thompson Learner — языковая практика</title>
-  <link rel="stylesheet" href="style.css?v=progress-v1">
-  <script src="ai-config.js?v=progress-v1" defer></script>
-  <script src="app.js?v=progress-v1" defer></script>
+  <link rel="stylesheet" href="style.css?v=voice-v1">
+  <script src="ai-config.js?v=voice-v1" defer></script>
+  <script src="app.js?v=voice-v1" defer></script>
 </head>
 <body>
   <div class="app-shell">
@@ -45,6 +45,14 @@
         <div class="stats" aria-label="Твои достижения">
           <div class="stat"><span class="stat-icon flame" aria-hidden="true">↗</span><strong id="streak-count">0</strong><span>дней</span></div>
           <div class="stat"><span class="stat-icon gem" aria-hidden="true">✦</span><strong id="xp-count">0</strong><span>XP</span></div>
+          <label class="interface-language">
+            <span class="sr-only" data-i18n="interface_language">Язык интерфейса</span>
+            <select id="interface-language-select" aria-label="Язык интерфейса">
+              <option value="ru">RU</option>
+              <option value="en">EN</option>
+              <option value="uz">UZ</option>
+            </select>
+          </label>
           <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Включить тёмную тему" aria-pressed="false" title="Переключить тему"><span aria-hidden="true">☾</span><span id="theme-toggle-label">Тёмная</span></button>
           <button class="profile-button" type="button" data-view="profile" aria-label="Открыть профиль">A</button>
         </div>
@@ -160,7 +168,7 @@
         </details>
         <div id="chat-notice" class="chat-notice"><strong>Тренажёр.</strong> Подключение ИИ пока не настроено.</div>
         <section class="chat-panel" aria-label="Практика английского">
-          <div class="chat-topic-heading"><span id="chat-topic-icon" aria-hidden="true">✈</span><div><strong id="chat-topic-title">Путешествия</strong><small id="chat-topic-subtitle">Разговорная тема</small></div><button id="reset-chat-button" class="chat-reset" type="button">Сначала</button></div>
+          <div class="chat-topic-heading"><span id="chat-topic-icon" aria-hidden="true">✈</span><div><strong id="chat-topic-title">Путешествия</strong><small id="chat-topic-subtitle">Разговорная тема</small></div><div class="chat-heading-actions"><button id="stop-chat-speech" class="chat-reset" type="button" hidden>■ Стоп</button><button id="reset-chat-button" class="chat-reset" type="button">Сначала</button></div></div>
           <div id="chat-messages" class="chat-messages" role="log" aria-live="polite" aria-relevant="additions"></div>
           <div id="chat-suggestions" class="chat-suggestions" aria-label="Варианты ответа"></div>
           <form id="chat-form" class="chat-form">

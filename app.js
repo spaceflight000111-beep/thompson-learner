@@ -476,7 +476,54 @@ const DAILY_PHRASES = [
 ];
 const STORAGE_KEY = "lingua-trail-progress-v2";
 const LEGACY_KEY = "lingua-trail-progress-v1";
-const defaultState = { xp: 0, streak: 0, lastStudyDate: null, completedChallenges: [], currentLanguage: "en", currentLevel: "beginner", theme: "light", speechVoiceURI: "", speechRate: 0.9, autoSpeak: true, courses: {} };
+const INTERFACE_LOCALES = {
+  ru: {
+    nav_learn: "Курс", nav_chat: "Практика", nav_words: "Слова", nav_profile: "Прогресс",
+    menu: "МЕНЮ", my_path: "Мой путь", streak: "дней", theme_dark: "Тёмная", theme_light: "Светлая",
+    greeting: "Продолжай в своём темпе", language: "Язык", level: "Уровень", course: "ТВОЙ КУРС",
+    description: "короткие уроки по уровню", start: "Начать урок", repeat: "Повторить курс",
+    continue: "Продолжить · урок", practice: "Практика", practice_hint: "Короткий разговор на выбранную тему",
+    phrase_day: "ФРАЗА ДНЯ", listen: "Послушать", challenge_min: "1 МИНУТА", challenge: "Вопрос дня",
+    question: "Что означает «", question_end: "»?", correct: "Верно! +5 XP", wrong: "Не совсем. Попробуй ещё раз.",
+    complete_today: "Готово на сегодня · +5 XP уже получены.", lessons: "Уроки", lesson: "Урок",
+    all: "Все", words: "Слова", phrases: "Фразы", listening: "На слух", reading: "Чтение", writing: "Письмо", review: "Повтор",
+    unit: "Уроки курса", choose: "Выбери урок", completed: "Пройдено · повторить", progress: "уроков",
+    profile_title: "Мой прогресс", profile_course: "Текущий курс", xp: "XP", streak_label: "дней подряд",
+    practice_title: "Разговорная практика", topic: "Тема", start_chat: "Начать", submit: "Отправить",
+    words_title: "Мои слова", words_hint: "Слова из уроков", interface_language: "Язык интерфейса"
+  },
+  en: {
+    nav_learn: "Course", nav_chat: "Practice", nav_words: "Words", nav_profile: "Progress",
+    menu: "MENU", my_path: "My path", streak: "days", theme_dark: "Dark", theme_light: "Light",
+    greeting: "Keep going at your pace", language: "Language", level: "Level", course: "YOUR COURSE",
+    description: "short lessons for your level", start: "Start lesson", repeat: "Repeat course",
+    continue: "Continue · lesson", practice: "Practice", practice_hint: "A short conversation on a chosen topic",
+    phrase_day: "PHRASE OF THE DAY", listen: "Listen", challenge_min: "1 MINUTE", challenge: "Daily question",
+    question: "What does «", question_end: "» mean?", correct: "Correct! +5 XP", wrong: "Not quite. Try again.",
+    complete_today: "Done for today · +5 XP already earned.", lessons: "Lessons", lesson: "Lesson",
+    all: "All", words: "Words", phrases: "Phrases", listening: "Listening", reading: "Reading", writing: "Writing", review: "Review",
+    unit: "Course lessons", choose: "Choose a lesson", completed: "Completed · repeat", progress: "lessons",
+    profile_title: "My progress", profile_course: "Current course", xp: "XP", streak_label: "day streak",
+    practice_title: "Speaking practice", topic: "Topic", start_chat: "Start", submit: "Send",
+    words_title: "My words", words_hint: "Words from lessons", interface_language: "Interface language"
+  },
+  uz: {
+    nav_learn: "Kurs", nav_chat: "Mashq", nav_words: "So‘zlar", nav_profile: "Natija",
+    menu: "MENYU", my_path: "Mening yo‘lim", streak: "kun", theme_dark: "Qorong‘i", theme_light: "Yorug‘",
+    greeting: "O‘zingning suratingda davom et", language: "Til", level: "Daraja", course: "SENING KURSING",
+    description: "darajangiz uchun qisqa darslar", start: "Darsni boshlash", repeat: "Kursni takrorlash",
+    continue: "Davom etish · dars", practice: "Mashq", practice_hint: "Tanlangan mavzuda qisqa suhbat",
+    phrase_day: "KUNNING IBORASI", listen: "Tinglash", challenge_min: "1 DAQIQA", challenge: "Kun savoli",
+    question: "«", question_end: "» nimani anglatadi?", correct: "To‘g‘ri! +5 XP", wrong: "Hali emas. Yana urining.",
+    complete_today: "Bugun tugadi · +5 XP oldin olingan.", lessons: "Darslar", lesson: "Dars",
+    all: "Hammasi", words: "So‘zlar", phrases: "Ibora", listening: "Eshitish", reading: "O‘qish", writing: "Yozish", review: "Takrorlash",
+    unit: "Kurs darslari", choose: "Darsni tanlang", completed: "Tugallangan · takrorlash", progress: "dars",
+    profile_title: "Mening natijam", profile_course: "Joriy kurs", xp: "XP", streak_label: "kun ketma-ket",
+    practice_title: "Og‘zaki mashq", topic: "Mavzu", start_chat: "Boshlash", submit: "Yuborish",
+    words_title: "Mening so‘zlarim", words_hint: "Darslardan so‘zlar", interface_language: "Interfeys tili"
+  }
+};
+const defaultState = { xp: 0, streak: 0, lastStudyDate: null, completedChallenges: [], currentLanguage: "en", currentLevel: "beginner", interfaceLanguage: "ru", theme: "light", speechVoiceURI: "", speechRate: 0.9, autoSpeak: true, courses: {} };
 let state = loadState();
 let activeLesson = 0;
 let activeLessonFocus = "all";
@@ -493,6 +540,68 @@ let chatRecognition = null;
 let speechVoices = [];
 
 const $ = (selector) => document.querySelector(selector);
+function t(key) {
+  const locale = INTERFACE_LOCALES[state.interfaceLanguage] || INTERFACE_LOCALES.ru;
+  return locale[key] || INTERFACE_LOCALES.ru[key] || key;
+}
+
+function applyInterfaceLanguage() {
+  const locale = state.interfaceLanguage;
+  document.documentElement.lang = locale;
+  $("#interface-language-select").value = locale;
+  $("#interface-language-select").setAttribute("aria-label", t("interface_language"));
+
+  const labels = {
+    greeting: "greeting",
+    "sidebar-language": null,
+    "sidebar-level": null
+  };
+  document.querySelectorAll("[data-view='learn']").forEach((button) => {
+    button.innerHTML = `<span aria-hidden="true">⌂</span> ${t("nav_learn")}`;
+  });
+  document.querySelectorAll("[data-view='chat']").forEach((button) => {
+    if (button.classList.contains("nav-item")) button.innerHTML = `<span aria-hidden="true">◌</span> ${t("nav_chat")}`;
+  });
+  document.querySelectorAll("[data-view='words']").forEach((button) => {
+    if (button.classList.contains("nav-item")) button.innerHTML = `<span aria-hidden="true">▤</span> ${t("nav_words")}`;
+  });
+  document.querySelectorAll("[data-view='profile']").forEach((button) => {
+    if (button.classList.contains("nav-item")) button.innerHTML = `<span aria-hidden="true">◉</span> ${t("nav_profile")}`;
+  });
+
+  $("#greeting").textContent = t("greeting");
+  $("#sidebar-language").closest(".sidebar-course").querySelector("strong");
+  const sideBottom = document.querySelector(".sidebar-bottom");
+  if (sideBottom) {
+    sideBottom.querySelector("strong").textContent = t("my_path");
+  }
+  const chatLaunch = document.querySelector(".chat-launch-copy");
+  if (chatLaunch) {
+    chatLaunch.querySelector("strong").textContent = `${t("practice")} ${getLanguage().name}`;
+    chatLaunch.querySelector("small").textContent = t("practice_hint");
+  }
+  const phraseEyebrow = document.querySelector(".daily-phrase-copy .eyebrow");
+  if (phraseEyebrow) phraseEyebrow.textContent = t("phrase_day");
+  $("#daily-phrase-speak").textContent = `▶ ${t("listen")}`;
+
+  document.querySelectorAll("[data-lesson-focus]").forEach((button) => {
+    const key = button.dataset.lessonFocus;
+    button.textContent = t(key);
+  });
+  $("#unit-title").textContent = t("unit");
+  $("#unit-description").textContent = t("choose");
+  $("#words-description").textContent = t("words_hint");
+  $("#check-answer").textContent = t("start_chat") === "Start" ? "Check" : t("start_chat") === "Boshlash" ? "Tekshirish" : "Проверить";
+  $("#chat-send-button").textContent = t("submit");
+  $("#start-chat-button").textContent = t("start_chat");
+  $("#chat-input").setAttribute("placeholder", locale === "en" ? "Write a reply…" : locale === "uz" ? "Javob yozing…" : "Напиши ответ…");
+
+  applyTheme(state.theme);
+  renderCourseInfo();
+  renderDailyChallenge();
+  renderLessons();
+  renderProfile();
+}
 const views = {
   learn: $("#learn-view"),
   chat: $("#chat-view"),
@@ -516,6 +625,7 @@ function loadState() {
         speechRate: Number.isFinite(saved.speechRate) ? Math.min(1.15, Math.max(0.7, saved.speechRate)) : defaultState.speechRate,
         speechVoiceURI: typeof saved.speechVoiceURI === "string" ? saved.speechVoiceURI : "",
         autoSpeak: typeof saved.autoSpeak === "boolean" ? saved.autoSpeak : defaultState.autoSpeak,
+        interfaceLanguage: ["ru", "en", "uz"].includes(saved.interfaceLanguage) ? saved.interfaceLanguage : "ru",
         theme: saved.theme === "dark" ? "dark" : "light",
         courses: saved.courses && typeof saved.courses === "object" ? saved.courses : {}
       };
@@ -1244,7 +1354,19 @@ function speak(text, locale) {
   utterance.lang = locale;
   utterance.rate = state.speechRate;
   if (voice) utterance.voice = voice;
+  const stopButton = $("#stop-chat-speech");
+  if (stopButton) {
+    stopButton.hidden = false;
+    utterance.onend = () => { stopButton.hidden = true; };
+    utterance.onerror = () => { stopButton.hidden = true; };
+  }
   synthesis.speak(utterance);
+}
+
+function stopChatSpeech() {
+  if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+  const stopButton = $("#stop-chat-speech");
+  if (stopButton) stopButton.hidden = true;
 }
 
 function refreshSpeechVoices() {
@@ -1431,8 +1553,8 @@ function appendChatMessage(role, text) {
     const audioButton = document.createElement("button");
     audioButton.type = "button";
     audioButton.className = "chat-speak";
-    audioButton.textContent = "▶ Прослушать";
-    audioButton.setAttribute("aria-label", "Прослушать ответ на английском");
+    audioButton.textContent = "▶ Прослушать ответ";
+    audioButton.setAttribute("aria-label", "Прослушать ответ ИИ на английском");
     audioButton.addEventListener("click", () => speak(text, "en-US"));
     bubble.append(audioButton);
     if (state.autoSpeak) speak(text, "en-US");
@@ -1511,6 +1633,7 @@ async function requestAIChatResponse() {
 }
 
 function startChat() {
+  stopChatSpeech();
   renderChatSelectors();
   activeChatTopic = CHAT_TOPICS.find((topic) => topic.id === $("#chat-topic-select").value) || CHAT_TOPICS[0];
   const level = CHAT_LEVELS.find((item) => item.id === $("#chat-level-select").value) || CHAT_LEVELS[0];
@@ -1524,7 +1647,9 @@ function startChat() {
   renderChatSuggestions(activeChatTopic);
   const endpoint = getAIChatEndpoint();
   $("#chat-notice").innerHTML = endpoint
-    ? "<strong>ИИ включён.</strong> Практикуй английский в диалоге."
+    ? state.autoSpeak
+      ? "<strong>ИИ включён.</strong> Ответы озвучиваются автоматически. Можно диктовать ответ микрофоном."
+      : "<strong>ИИ включён.</strong> Автоозвучка выключена. Нажми «Прослушать ответ» у сообщения."
     : "<strong>Тренажёр.</strong> Подключение ИИ пока не настроено.";
   if (endpoint) {
     $("#chat-status").textContent = `Подключаем ИИ-тренера · ${level.name}…`;
@@ -1598,6 +1723,13 @@ function initialize() {
   renderLessons();
   renderDailyPhrase();
   initializeSpeechControls();
+  applyInterfaceLanguage();
+  $("#interface-language-select").addEventListener("change", (event) => {
+    state.interfaceLanguage = ["ru", "en", "uz"].includes(event.target.value) ? event.target.value : "ru";
+    saveState();
+    applyInterfaceLanguage();
+  });
+  $("#stop-chat-speech").addEventListener("click", stopChatSpeech);
   document.querySelectorAll("[data-view]").forEach((button) => {
     button.addEventListener("click", () => showView(button.dataset.view));
   });
