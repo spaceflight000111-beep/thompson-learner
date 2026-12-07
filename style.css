@@ -839,6 +839,286 @@ h1 { font-size: clamp(22px, 2.2vw, 27px); }
   .goal-ring { width: 62px; height: 62px; }
 }
 
+/* Premium visual polish */
+:root {
+  --shadow-soft: 0 12px 32px rgba(78, 59, 55, 0.07);
+  --shadow-card: 0 8px 24px rgba(78, 59, 55, 0.06);
+  --shadow-elevated: 0 16px 38px rgba(139, 25, 44, 0.16);
+}
+
+body {
+  background:
+    radial-gradient(circle at 82% 8%, rgba(221, 35, 58, 0.035), transparent 22rem),
+    radial-gradient(circle at 18% 74%, rgba(46, 122, 198, 0.025), transparent 25rem),
+    var(--cream);
+}
+
+::selection {
+  color: #fff;
+  background: var(--red-dark);
+}
+
+.sidebar {
+  background: rgba(255, 255, 255, 0.96);
+  box-shadow: 8px 0 30px rgba(64, 48, 45, 0.025);
+  backdrop-filter: blur(18px);
+}
+
+.brand { gap: 3px; }
+.brand img { filter: drop-shadow(0 5px 10px rgba(139, 25, 44, 0.08)); }
+.side-label { margin-top: 38px; }
+
+.navigation { gap: 7px; }
+.nav-item {
+  min-height: 48px;
+  border: 1px solid transparent;
+  transition: transform .18s ease, background .18s ease, border-color .18s ease, color .18s ease;
+}
+.nav-item:hover {
+  transform: translateX(3px);
+  border-color: #f2dce0;
+  background: #fff7f8;
+}
+.nav-item.active {
+  border-color: #f4d9dd;
+  box-shadow: 0 8px 18px rgba(196, 34, 54, 0.08);
+}
+
+.sidebar-course,
+.sidebar-daily,
+.sidebar-bottom {
+  border-radius: 14px;
+  box-shadow: var(--shadow-card);
+}
+.sidebar-course { background: linear-gradient(145deg, #fff, #fffafa); }
+.sidebar-daily { border-color: #eee4e4; }
+
+.topbar {
+  min-height: 70px;
+  margin-bottom: 26px;
+  padding: 10px 12px;
+  border: 1px solid rgba(232, 228, 222, 0.72);
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.72);
+  box-shadow: 0 10px 28px rgba(78, 59, 55, 0.045);
+  backdrop-filter: blur(14px);
+}
+.topbar h1 { letter-spacing: -1.2px; }
+.stats {
+  padding: 5px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.82);
+}
+.interface-language select,
+.theme-toggle,
+.profile-button {
+  box-shadow: 0 5px 14px rgba(78, 59, 55, 0.055);
+}
+
+.course-controls,
+.unit-card,
+.daily-challenge,
+.chat-launch,
+.daily-phrase,
+.school-info,
+.profile-card,
+.word-card,
+.metric-card,
+.chat-toolbar,
+.speech-settings,
+.chat-panel {
+  box-shadow: var(--shadow-card);
+}
+
+.course-controls {
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.88);
+  backdrop-filter: blur(10px);
+}
+.course-controls select {
+  min-height: 46px;
+  border-radius: 10px;
+  transition: border-color .16s ease, box-shadow .16s ease, transform .16s ease;
+}
+.course-controls select:hover {
+  border-color: #d9bac0;
+  box-shadow: 0 6px 15px rgba(139, 25, 44, 0.05);
+}
+
+.welcome-card {
+  min-height: 258px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 22px;
+  background:
+    linear-gradient(135deg, #e72a45 0%, #c42037 58%, #9f172b 100%);
+  box-shadow: var(--shadow-elevated);
+}
+.welcome-copy { padding: 31px 36px; }
+.welcome-copy h2 { letter-spacing: -1.2px; }
+.welcome-copy p { color: rgba(255, 255, 255, 0.82); }
+.welcome-copy .button {
+  min-height: 44px;
+  color: var(--red-dark);
+  background: #fff;
+  box-shadow: 0 8px 18px rgba(83, 12, 27, 0.18);
+}
+.welcome-copy .button:hover:not(:disabled) {
+  color: #fff;
+  background: #34151a;
+  box-shadow: 0 10px 22px rgba(83, 12, 27, 0.25);
+}
+.pill {
+  background: rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(8px);
+}
+.welcome-art {
+  background:
+    radial-gradient(circle at 78% 20%, rgba(255, 255, 255, 0.16), transparent 7rem),
+    linear-gradient(145deg, rgba(255, 255, 255, 0.1), rgba(92, 12, 34, 0.12));
+}
+
+.chat-launch {
+  border-radius: 16px;
+  background: linear-gradient(135deg, #fff 0%, #fffafb 100%);
+  transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease;
+}
+.chat-launch:hover {
+  box-shadow: 0 12px 28px rgba(139, 25, 44, 0.09);
+  transform: translateY(-2px);
+}
+.daily-phrase {
+  border-radius: 16px;
+  background: linear-gradient(135deg, #fff 0%, #fbfdff 100%);
+}
+
+.daily-challenge {
+  border-radius: 16px;
+  background: linear-gradient(135deg, #fff 0%, #fffaf9 100%);
+}
+.daily-challenge-option {
+  min-height: 44px;
+  border-radius: 11px;
+  transition: transform .16s ease, border-color .16s ease, box-shadow .16s ease;
+}
+.daily-challenge-option:hover:not(:disabled) {
+  transform: translateY(-1px);
+  box-shadow: 0 7px 16px rgba(139, 25, 44, 0.07);
+}
+
+.unit-card {
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(10px);
+}
+.lesson-filter-button {
+  min-height: 34px;
+  border-radius: 10px;
+  transition: transform .16s ease, box-shadow .16s ease;
+}
+.lesson-filter-button:hover { transform: translateY(-1px); }
+.lesson-filter-button.active { box-shadow: 0 7px 14px rgba(196, 34, 54, 0.16); }
+.lesson-card {
+  min-height: 118px;
+  border-radius: 14px;
+  box-shadow: 0 6px 16px rgba(78, 59, 55, 0.035);
+  transition: transform .18s ease, border-color .18s ease, box-shadow .18s ease;
+}
+.lesson-card:hover:not(:disabled) {
+  box-shadow: 0 12px 24px rgba(139, 25, 44, 0.08);
+  transform: translateY(-4px);
+}
+.lesson-card.done {
+  border-color: #b9dfcf;
+  background: linear-gradient(135deg, #f8fffb 0%, #f1faf6 100%);
+}
+
+.dashboard-widget {
+  min-height: 188px;
+  border-radius: 18px;
+  box-shadow: var(--shadow-card);
+  transition: transform .18s ease, border-color .18s ease, box-shadow .18s ease;
+}
+.dashboard-widget:hover {
+  transform: translateY(-3px);
+  border-color: #e4d4d6;
+  box-shadow: 0 14px 28px rgba(78, 59, 55, 0.09);
+}
+.goal-ring {
+  box-shadow: inset 0 0 0 1px rgba(196, 34, 54, 0.04), 0 7px 16px rgba(196, 34, 54, 0.06);
+}
+
+.chat-panel { border-radius: 18px; }
+.chat-messages { background: linear-gradient(180deg, #fcfbf9 0%, #faf8f5 100%); }
+.chat-bubble {
+  border-radius: 16px 16px 16px 5px;
+  box-shadow: 0 5px 14px rgba(78, 59, 55, 0.055);
+}
+.chat-message.user .chat-bubble { border-radius: 16px 16px 5px 16px; }
+.chat-suggestion {
+  border-radius: 12px;
+  transition: transform .16s ease, border-color .16s ease;
+}
+.chat-suggestion:hover { transform: translateY(-1px); }
+
+.word-grid { gap: 14px; }
+.word-card {
+  border-radius: 16px;
+  transition: transform .18s ease, box-shadow .18s ease;
+}
+.word-card:hover { transform: translateY(-3px); box-shadow: 0 12px 24px rgba(78, 59, 55, 0.08); }
+
+.profile-card,
+.metric-card {
+  border-radius: 16px;
+  box-shadow: var(--shadow-card);
+}
+
+.view:not([hidden]) { animation: view-enter .28s ease both; }
+@keyframes view-enter {
+  from { opacity: 0; transform: translateY(7px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+[data-theme="dark"] body {
+  background:
+    radial-gradient(circle at 82% 8%, rgba(221, 35, 58, 0.07), transparent 22rem),
+    radial-gradient(circle at 18% 74%, rgba(46, 122, 198, 0.055), transparent 25rem),
+    #171615;
+}
+[data-theme="dark"] .sidebar {
+  background: rgba(32, 31, 29, 0.96);
+  box-shadow: 8px 0 30px rgba(0, 0, 0, 0.12);
+}
+[data-theme="dark"] .topbar,
+[data-theme="dark"] .stats,
+[data-theme="dark"] .course-controls,
+[data-theme="dark"] .unit-card,
+[data-theme="dark"] .chat-messages {
+  background: rgba(36, 35, 33, 0.86);
+}
+[data-theme="dark"] .nav-item:hover { border-color: #4a3438; background: #33282a; }
+[data-theme="dark"] .sidebar-course { background: linear-gradient(145deg, #242321, #2a2425); }
+[data-theme="dark"] .chat-launch { background: linear-gradient(135deg, #242321, #2b2526); }
+[data-theme="dark"] .daily-phrase { background: linear-gradient(135deg, #242321, #25272a); }
+[data-theme="dark"] .daily-challenge { background: linear-gradient(135deg, #242321, #292426); }
+[data-theme="dark"] .welcome-copy .button { color: var(--red-dark); background: #fff; }
+
+@media (max-width: 760px) {
+  .topbar { padding: 8px 10px; border-radius: 15px; }
+  .stats { background: transparent; border: 0; box-shadow: none; }
+  .welcome-card { border-radius: 18px; box-shadow: 0 12px 26px rgba(139, 25, 44, 0.16); }
+  .course-controls { border-radius: 13px; }
+  .unit-card, .daily-challenge, .chat-launch, .daily-phrase { box-shadow: 0 6px 18px rgba(78, 59, 55, 0.055); }
+  .dashboard-widget { border-radius: 15px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .view:not([hidden]) { animation: none; }
+  .nav-item, .lesson-card, .dashboard-widget, .chat-launch, .chat-suggestion,
+  .word-card, .daily-challenge-option, .lesson-filter-button { transition: none; }
+}
+
 @media (max-width: 760px) {
   .daily-challenge { padding: 13px; }
   .daily-challenge-heading h2 { font-size: 15px; }
