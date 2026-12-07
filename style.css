@@ -43,6 +43,26 @@ button:focus-visible, a:focus-visible, select:focus-visible, input:focus-visible
 .sidebar-course strong, .sidebar-bottom strong { font-size: 12px; }
 .sidebar-course small, .sidebar-bottom small { margin-top: 3px; color: var(--muted); font-size: 10px; }
 .chevron { margin-left: auto; color: var(--muted); }
+.sidebar-daily {
+  margin: 10px 0 0;
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--card);
+}
+.sidebar-daily-heading { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.sidebar-daily-heading span { color: var(--muted); font-size: 8px; font-weight: 800; letter-spacing: .8px; }
+.sidebar-daily-heading strong { color: var(--purple); font-size: 10px; }
+.sidebar-daily-progress { height: 5px; margin: 9px 0 11px; overflow: hidden; border-radius: 20px; background: #eee9e3; }
+.sidebar-daily-progress span { display: block; height: 100%; width: 0; border-radius: inherit; background: var(--purple); transition: width .25s ease; }
+.sidebar-daily-stats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; }
+.sidebar-daily-stats > span { display: grid; grid-template-columns: 16px 1fr auto; align-items: center; min-width: 0; }
+.sidebar-daily-stats b { color: #ff8e52; font-size: 12px; }
+.sidebar-daily-stats > span:last-child b { color: var(--green); }
+.sidebar-daily-stats small { min-width: 0; overflow: hidden; color: var(--muted); font-size: 8px; text-overflow: ellipsis; white-space: nowrap; }
+.sidebar-daily-stats strong { margin-left: 3px; color: var(--ink); font-size: 9px; }
+[data-theme="dark"] .sidebar-daily { background: #242321; }
+[data-theme="dark"] .sidebar-daily-progress { background: #45413e; }
 .sidebar-bottom { display: flex; align-items: center; gap: 10px; margin-top: auto; padding: 16px 8px 0; border-top: 1px solid var(--line); }
 .avatar, .profile-button { display: grid; flex: 0 0 auto; place-items: center; width: 34px; height: 34px; border: 0; border-radius: 50%; color: #fff; background: #f3a981; font-weight: 800; }
 .settings { margin-left: auto; color: var(--muted); }

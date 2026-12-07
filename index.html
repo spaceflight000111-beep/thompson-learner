@@ -6,9 +6,9 @@
   <meta name="theme-color" content="#faf8f5">
   <meta name="description" content="Короткие уроки и практика языков с Thompson Learner.">
   <title>Thompson Learner — языковая практика</title>
-  <link rel="stylesheet" href="style.css?v=widgets-v1">
-  <script src="ai-config.js?v=widgets-v1" defer></script>
-  <script src="app.js?v=widgets-v1" defer></script>
+  <link rel="stylesheet" href="style.css?v=sidebar-v1">
+  <script src="ai-config.js?v=sidebar-v1" defer></script>
+  <script src="app.js?v=sidebar-v1" defer></script>
 </head>
 <body>
   <div class="app-shell">
@@ -28,6 +28,19 @@
         <span id="sidebar-flag" class="course-flag" aria-hidden="true">🇬🇧</span>
         <span><strong id="sidebar-language">Английский</strong><small id="sidebar-level">Начинающий</small></span>
         <span class="chevron" aria-hidden="true">•</span>
+      </div>
+      <div class="sidebar-daily">
+        <div class="sidebar-daily-heading">
+          <span id="sidebar-daily-label">СЕГОДНЯ</span>
+          <strong id="sidebar-daily-xp">+0 XP</strong>
+        </div>
+        <div class="sidebar-daily-progress" aria-label="Прогресс цели на сегодня">
+          <span id="sidebar-daily-fill"></span>
+        </div>
+        <div class="sidebar-daily-stats">
+          <span><b aria-hidden="true">↗</b> <small id="sidebar-streak-label">Стрик</small> <strong id="sidebar-daily-streak">0</strong></span>
+          <span><b aria-hidden="true">✦</b> <small id="sidebar-xp-label">XP всего</small> <strong id="sidebar-daily-total-xp">0</strong></span>
+        </div>
       </div>
       <div class="sidebar-bottom">
         <div class="avatar" aria-hidden="true">A</div>

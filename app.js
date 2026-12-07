@@ -495,7 +495,8 @@ const INTERFACE_LOCALES = {
     weekly_goal_done: "Цель выполнена!", study_time_label: "ВРЕМЯ УЧЁБЫ", study_time_today: "Сегодня",
     study_time_start: "Начни короткую сессию.", study_time_practice: "Отличная короткая сессия.",
     next_goal_label: "СЛЕДУЮЩАЯ ЦЕЛЬ", next_goal_title: "Сделай первый шаг", next_goal_lesson: "урок",
-    next_goal_desc: "Пройди урок и получи XP.", goal_streak_label: "Продолжай", goal_streak_desc: "Сохрани серию занятий."
+    next_goal_desc: "Пройди урок и получи XP.", goal_streak_label: "Продолжай", goal_streak_desc: "Сохрани серию занятий.",
+    today: "СЕГОДНЯ", streak_short: "Стрик", xp_total: "XP всего"
   },
   en: {
     nav_learn: "Course", nav_chat: "Practice", nav_words: "Words", nav_profile: "Progress",
@@ -515,7 +516,8 @@ const INTERFACE_LOCALES = {
     weekly_goal_done: "Goal complete!", study_time_label: "STUDY TIME", study_time_today: "Today",
     study_time_start: "Start a short session.", study_time_practice: "Great short session.",
     next_goal_label: "NEXT GOAL", next_goal_title: "Take the first step", next_goal_lesson: "lesson",
-    next_goal_desc: "Complete a lesson and earn XP.", goal_streak_label: "Keep going", goal_streak_desc: "Maintain your study streak."
+    next_goal_desc: "Complete a lesson and earn XP.", goal_streak_label: "Keep going", goal_streak_desc: "Maintain your study streak.",
+    today: "TODAY", streak_short: "Streak", xp_total: "Total XP"
   },
   uz: {
     nav_learn: "Kurs", nav_chat: "Mashq", nav_words: "So‘zlar", nav_profile: "Natija",
@@ -535,7 +537,8 @@ const INTERFACE_LOCALES = {
     weekly_goal_done: "Maqsad bajarildi!", study_time_label: "O‘QISH VAQTI", study_time_today: "Bugun",
     study_time_start: "Qisqa mashg‘ulotni boshlang.", study_time_practice: "Yaxshi qisqa mashg‘ulot.",
     next_goal_label: "KEYINGI MAQSAD", next_goal_title: "Birinchi qadam", next_goal_lesson: "dars",
-    next_goal_desc: "Darsni tugating va XP oling.", goal_streak_label: "Davom eting", goal_streak_desc: "Mashg‘ulot seriyasini saqlang."
+    next_goal_desc: "Darsni tugating va XP oling.", goal_streak_label: "Davom eting", goal_streak_desc: "Mashg‘ulot seriyasini saqlang.",
+    today: "BUGUN", streak_short: "Seriya", xp_total: "Jami XP"
   }
 };
 const defaultState = { xp: 0, streak: 0, lastStudyDate: null, completedChallenges: [], currentLanguage: "en", currentLevel: "beginner", interfaceLanguage: "ru", theme: "light", speechVoiceURI: "", speechRate: 0.9, autoSpeak: true, courses: {} };
@@ -616,6 +619,9 @@ function applyInterfaceLanguage() {
   $("#study-time-title").textContent = t("study_time_today");
   $("#next-achievement-label").textContent = t("next_goal_label");
   $("#next-achievement-title").textContent = t("next_goal_title");
+  $("#sidebar-daily-label").textContent = t("today");
+  $("#sidebar-streak-label").textContent = t("streak_short");
+  $("#sidebar-xp-label").textContent = t("xp_total");
 
   applyTheme(state.theme);
   renderCourseInfo();
@@ -957,6 +963,16 @@ function renderDailyChallenge() {
   });
 }
 
+function renderSidebarDaily() {
+  const todayIdPrefix = `${getLocalDateKey(new Date())}:`;
+  const challengeDoneToday = state.completedChallenges.some((id) => id.startsWith(todayIdPrefix));
+  const todayXp = challengeDoneToday ? 5 : 0;
+  $("#sidebar-daily-xp").textContent = `+${todayXp} XP`;
+  $("#sidebar-daily-fill").style.width = `${challengeDoneToday ? 100 : 0}%`;
+  $("#sidebar-daily-streak").textContent = String(state.streak);
+  $("#sidebar-daily-total-xp").textContent = String(state.xp);
+}
+
 function renderStats() {
   const progress = getCourseProgress();
   const completedCount = progress.completed.length;
@@ -977,6 +993,7 @@ function renderStats() {
   $("#continue-button-label").textContent = continueLabel;
   $("#continue-button").disabled = nextLessonIndex === -1 && activeLessonFocus !== "all";
   renderDashboardWidgets();
+  renderSidebarDaily();
 }
 
 function renderDashboardWidgets() {
