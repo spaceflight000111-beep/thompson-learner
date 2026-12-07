@@ -1119,6 +1119,30 @@ body {
   .word-card, .daily-challenge-option, .lesson-filter-button { transition: none; }
 }
 
+/* High-contrast practice widget */
+.chat-launch {
+  border: 1px solid #e52a43;
+  color: #fff;
+  background: linear-gradient(135deg, #ef3048 0%, #c91e36 68%, #a91529 100%);
+  box-shadow: 0 14px 30px rgba(196, 34, 54, 0.24);
+}
+.chat-launch:hover {
+  border-color: #ff5267;
+  box-shadow: 0 18px 36px rgba(196, 34, 54, 0.32);
+}
+.chat-launch-icon {
+  color: var(--red-dark);
+  background: #fff;
+  box-shadow: 0 8px 18px rgba(95, 13, 31, 0.16);
+}
+.chat-launch-copy strong,
+.chat-launch-arrow { color: #fff; }
+.chat-launch-copy small { color: rgba(255, 255, 255, 0.78); }
+[data-theme="dark"] .chat-launch {
+  border-color: #f13a50;
+  background: linear-gradient(135deg, #ed3048 0%, #c91e36 68%, #9f1428 100%);
+}
+
 @media (max-width: 760px) {
   .daily-challenge { padding: 13px; }
   .daily-challenge-heading h2 { font-size: 15px; }
