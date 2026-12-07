@@ -1251,16 +1251,16 @@ body {
   background: #fff;
 }
 [data-theme="dark"] .chat-launch {
-  border-color: #f13a50;
-  background: linear-gradient(135deg, #ed3048 0%, #c91e36 68%, #9f1428 100%);
-  box-shadow: 0 14px 30px rgba(196, 34, 54, 0.24);
+  border-color: #2e7ac6;
+  background: linear-gradient(135deg, #4b99dd 0%, #2e7ac6 68%, #205b9a 100%);
+  box-shadow: 0 14px 30px rgba(46, 122, 198, 0.28);
 }
 [data-theme="dark"] .chat-launch:hover {
-  border-color: #ff5267;
-  box-shadow: 0 18px 36px rgba(196, 34, 54, 0.32);
+  border-color: #68afe8;
+  box-shadow: 0 18px 36px rgba(46, 122, 198, 0.36);
 }
 [data-theme="dark"] .chat-launch-icon {
-  color: var(--red-dark);
+  color: #205b9a;
   background: #fff;
 }
 
