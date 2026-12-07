@@ -849,6 +849,41 @@ function getLessonQuestions(lessonIndex) {
   return questions;
 }
 
+function renderLanguagePicker() {
+  const menu = $("#language-picker-menu");
+  const button = $("#language-picker-button");
+  const picker = $("#language-picker");
+  const current = getLanguage();
+  $("#language-picker-image").src = `flags/${current.id}.png`;
+  $("#language-picker-image").alt = current.name;
+  $("#language-picker-name").textContent = current.name;
+  menu.replaceChildren();
+
+  LANGUAGES.forEach((language) => {
+    const option = document.createElement("button");
+    option.type = "button";
+    option.className = "language-option";
+    option.classList.toggle("active", language.id === state.currentLanguage);
+    option.setAttribute("role", "option");
+    option.setAttribute("aria-selected", String(language.id === state.currentLanguage));
+    const flag = document.createElement("img");
+    flag.src = `flags/${language.id}.png`;
+    flag.alt = "";
+    flag.loading = "lazy";
+    const name = document.createElement("span");
+    name.textContent = language.name;
+    option.append(flag, name);
+    option.addEventListener("click", () => {
+      $("#language-select").value = language.id;
+      $("#language-select").dispatchEvent(new Event("change", { bubbles: true }));
+      menu.hidden = true;
+      picker.classList.remove("open");
+      button.setAttribute("aria-expanded", "false");
+    });
+    menu.append(option);
+  });
+}
+
 function renderSelectors() {
   const languageSelect = $("#language-select");
   const levelSelect = $("#level-select");
@@ -861,6 +896,7 @@ function renderSelectors() {
     option.textContent = `${language.flag}  ${language.name}`;
     languageSelect.append(option);
   });
+  renderLanguagePicker();
   getAvailableLevels().forEach((level) => {
     const option = document.createElement("option");
     option.value = level.id;
@@ -1811,6 +1847,21 @@ function initialize() {
     renderCourseInfo();
     renderLessons();
     saveState();
+  });
+  $("#language-picker-button").addEventListener("click", () => {
+    const picker = $("#language-picker");
+    const menu = $("#language-picker-menu");
+    const willOpen = menu.hidden;
+    menu.hidden = !willOpen;
+    picker.classList.toggle("open", willOpen);
+    $("#language-picker-button").setAttribute("aria-expanded", String(willOpen));
+  });
+  document.addEventListener("click", (event) => {
+    if (!event.target.closest("#language-picker")) {
+      $("#language-picker-menu").hidden = true;
+      $("#language-picker").classList.remove("open");
+      $("#language-picker-button").setAttribute("aria-expanded", "false");
+    }
   });
   $("#level-select").addEventListener("change", (event) => {
     state.currentLevel = event.target.value;
