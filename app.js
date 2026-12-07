@@ -1807,11 +1807,6 @@ function startChat() {
   $("#chat-input").value = "";
   renderChatSuggestions(activeChatTopic);
   const endpoint = getAIChatEndpoint();
-  $("#chat-notice").innerHTML = endpoint
-    ? state.autoSpeak
-      ? "<strong>ИИ включён.</strong> Ответы озвучиваются автоматически. Можно диктовать ответ микрофоном."
-      : "<strong>ИИ включён.</strong> Автоозвучка выключена. Нажми «Прослушать ответ» у сообщения."
-    : "<strong>Тренажёр.</strong> Подключение ИИ пока не настроено.";
   if (endpoint) {
     $("#chat-status").textContent = `Подключаем ИИ-тренера · ${level.name}…`;
     setChatBusy(true);
