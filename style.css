@@ -1237,6 +1237,33 @@ body {
   background: linear-gradient(135deg, #ed3048 0%, #c91e36 68%, #9f1428 100%);
 }
 
+.chat-launch {
+  border-color: #2e9564;
+  background: linear-gradient(135deg, #45b879 0%, #2e9564 68%, #21764d 100%);
+  box-shadow: 0 14px 30px rgba(46, 149, 100, 0.22);
+}
+.chat-launch:hover {
+  border-color: #68c794;
+  box-shadow: 0 18px 36px rgba(46, 149, 100, 0.30);
+}
+.chat-launch-icon {
+  color: #21764d;
+  background: #fff;
+}
+[data-theme="dark"] .chat-launch {
+  border-color: #f13a50;
+  background: linear-gradient(135deg, #ed3048 0%, #c91e36 68%, #9f1428 100%);
+  box-shadow: 0 14px 30px rgba(196, 34, 54, 0.24);
+}
+[data-theme="dark"] .chat-launch:hover {
+  border-color: #ff5267;
+  box-shadow: 0 18px 36px rgba(196, 34, 54, 0.32);
+}
+[data-theme="dark"] .chat-launch-icon {
+  color: var(--red-dark);
+  background: #fff;
+}
+
 .language-picker-button {
   border-color: #ed3048;
   box-shadow: 0 7px 16px rgba(196, 34, 54, 0.08);
