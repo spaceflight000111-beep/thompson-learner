@@ -756,6 +756,64 @@ h1 { font-size: clamp(22px, 2.2vw, 27px); }
 [data-theme="dark"] .daily-challenge-option.correct { color: #a7ebc7; background: #1d3028; }
 [data-theme="dark"] .daily-challenge-feedback.success { color: #a7ebc7; }
 
+.dashboard-widgets {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 12px;
+}
+.dashboard-widget {
+  min-height: 178px;
+  padding: 16px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--card);
+}
+.widget-heading { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
+.widget-heading .eyebrow { margin: 0 0 5px; color: var(--red-dark); font-size: 8px; }
+.widget-heading h3 { margin: 0; font-size: 13px; }
+.widget-badge { padding: 6px 8px; border-radius: 20px; color: var(--red-dark); background: #ffeaed; font-size: 9px; font-weight: 800; white-space: nowrap; }
+.widget-icon { display: grid; width: 32px; height: 32px; place-items: center; border-radius: 50%; color: #fff; background: var(--blue, #2e7ac6); font-size: 16px; }
+.widget-icon-achievement { background: var(--purple); }
+.goal-ring {
+  display: grid;
+  width: 68px;
+  height: 68px;
+  margin: 14px auto 10px;
+  place-items: center;
+  border-radius: 50%;
+  background: conic-gradient(var(--purple) 0%, #eee9e3 0);
+  position: relative;
+}
+.goal-ring::before { content: ""; position: absolute; inset: 7px; border-radius: 50%; background: var(--card); }
+.goal-ring span { position: relative; z-index: 1; font: 800 12px Manrope, sans-serif; }
+.widget-progress-track { height: 5px; overflow: hidden; border-radius: 20px; background: #eee9e3; }
+.widget-progress-track span { display: block; height: 100%; width: 0; border-radius: inherit; background: var(--purple); transition: width .25s ease; }
+.widget-big-value { display: block; margin: 18px 0 8px; color: var(--ink); font: 800 24px Manrope, sans-serif; }
+.widget-description { margin: 9px 0 0; color: var(--muted); font-size: 10px; line-height: 1.45; }
+.achievement-preview { display: flex; align-items: end; gap: 6px; height: 47px; margin: 10px 0 4px; }
+.achievement-preview span { width: 22%; min-width: 20px; border-radius: 6px 6px 2px 2px; background: #f1dfe2; }
+.achievement-preview span:nth-child(1) { height: 38%; }
+.achievement-preview span:nth-child(2) { height: 58%; }
+.achievement-preview span:nth-child(3) { height: 76%; background: #e6bfca; }
+.achievement-preview span:nth-child(4) { height: 100%; background: var(--purple); }
+[data-theme="dark"] .dashboard-widget { background: #242321; }
+[data-theme="dark"] .widget-badge { background: #40272d; }
+[data-theme="dark"] .widget-progress-track { background: #45413e; }
+
+@media (max-width: 760px) {
+  .dashboard-widgets { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .widget-achievement { grid-column: 1 / -1; }
+  .dashboard-widget { min-height: 165px; }
+}
+
+@media (max-width: 420px) {
+  .dashboard-widgets { grid-template-columns: 1fr; }
+  .widget-achievement { grid-column: auto; }
+  .dashboard-widget { min-height: 150px; }
+  .goal-ring { width: 62px; height: 62px; }
+}
+
 @media (max-width: 760px) {
   .daily-challenge { padding: 13px; }
   .daily-challenge-heading h2 { font-size: 15px; }

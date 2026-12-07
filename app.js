@@ -490,7 +490,12 @@ const INTERFACE_LOCALES = {
     unit: "Уроки курса", choose: "Выбери урок", completed: "Пройдено · повторить", progress: "уроков",
     profile_title: "Мой прогресс", profile_course: "Текущий курс", xp: "XP", streak_label: "дней подряд",
     practice_title: "Разговорная практика", topic: "Тема", start_chat: "Начать", submit: "Отправить",
-    words_title: "Мои слова", words_hint: "Слова из уроков", interface_language: "Язык интерфейса"
+    words_title: "Мои слова", words_hint: "Слова из уроков", interface_language: "Язык интерфейса",
+    weekly_goal_label: "НЕДЕЛЬНАЯ ЦЕЛЬ", weekly_goal_title: "Учись регулярно", weekly_goal_more: "Ещё немного — и цель выполнена.",
+    weekly_goal_done: "Цель выполнена!", study_time_label: "ВРЕМЯ УЧЁБЫ", study_time_today: "Сегодня",
+    study_time_start: "Начни короткую сессию.", study_time_practice: "Отличная короткая сессия.",
+    next_goal_label: "СЛЕДУЮЩАЯ ЦЕЛЬ", next_goal_title: "Сделай первый шаг", next_goal_lesson: "урок",
+    next_goal_desc: "Пройди урок и получи XP.", goal_streak_label: "Продолжай", goal_streak_desc: "Сохрани серию занятий."
   },
   en: {
     nav_learn: "Course", nav_chat: "Practice", nav_words: "Words", nav_profile: "Progress",
@@ -505,7 +510,12 @@ const INTERFACE_LOCALES = {
     unit: "Course lessons", choose: "Choose a lesson", completed: "Completed · repeat", progress: "lessons",
     profile_title: "My progress", profile_course: "Current course", xp: "XP", streak_label: "day streak",
     practice_title: "Speaking practice", topic: "Topic", start_chat: "Start", submit: "Send",
-    words_title: "My words", words_hint: "Words from lessons", interface_language: "Interface language"
+    words_title: "My words", words_hint: "Words from lessons", interface_language: "Interface language",
+    weekly_goal_label: "WEEKLY GOAL", weekly_goal_title: "Stay consistent", weekly_goal_more: "A little more — and the goal is complete.",
+    weekly_goal_done: "Goal complete!", study_time_label: "STUDY TIME", study_time_today: "Today",
+    study_time_start: "Start a short session.", study_time_practice: "Great short session.",
+    next_goal_label: "NEXT GOAL", next_goal_title: "Take the first step", next_goal_lesson: "lesson",
+    next_goal_desc: "Complete a lesson and earn XP.", goal_streak_label: "Keep going", goal_streak_desc: "Maintain your study streak."
   },
   uz: {
     nav_learn: "Kurs", nav_chat: "Mashq", nav_words: "So‘zlar", nav_profile: "Natija",
@@ -520,7 +530,12 @@ const INTERFACE_LOCALES = {
     unit: "Kurs darslari", choose: "Darsni tanlang", completed: "Tugallangan · takrorlash", progress: "dars",
     profile_title: "Mening natijam", profile_course: "Joriy kurs", xp: "XP", streak_label: "kun ketma-ket",
     practice_title: "Og‘zaki mashq", topic: "Mavzu", start_chat: "Boshlash", submit: "Yuborish",
-    words_title: "Mening so‘zlarim", words_hint: "Darslardan so‘zlar", interface_language: "Interfeys tili"
+    words_title: "Mening so‘zlarim", words_hint: "Darslardan so‘zlar", interface_language: "Interfeys tili",
+    weekly_goal_label: "HAFTALIK MAQSAD", weekly_goal_title: "Muntazam o‘rgan", weekly_goal_more: "Biroz yana — maqsad bajariladi.",
+    weekly_goal_done: "Maqsad bajarildi!", study_time_label: "O‘QISH VAQTI", study_time_today: "Bugun",
+    study_time_start: "Qisqa mashg‘ulotni boshlang.", study_time_practice: "Yaxshi qisqa mashg‘ulot.",
+    next_goal_label: "KEYINGI MAQSAD", next_goal_title: "Birinchi qadam", next_goal_lesson: "dars",
+    next_goal_desc: "Darsni tugating va XP oling.", goal_streak_label: "Davom eting", goal_streak_desc: "Mashg‘ulot seriyasini saqlang."
   }
 };
 const defaultState = { xp: 0, streak: 0, lastStudyDate: null, completedChallenges: [], currentLanguage: "en", currentLevel: "beginner", interfaceLanguage: "ru", theme: "light", speechVoiceURI: "", speechRate: 0.9, autoSpeak: true, courses: {} };
@@ -595,6 +610,12 @@ function applyInterfaceLanguage() {
   $("#chat-send-button").textContent = t("submit");
   $("#start-chat-button").textContent = t("start_chat");
   $("#chat-input").setAttribute("placeholder", locale === "en" ? "Write a reply…" : locale === "uz" ? "Javob yozing…" : "Напиши ответ…");
+  $("#weekly-goal-label").textContent = t("weekly_goal_label");
+  $("#weekly-goal-title").textContent = t("weekly_goal_title");
+  $("#study-time-label").textContent = t("study_time_label");
+  $("#study-time-title").textContent = t("study_time_today");
+  $("#next-achievement-label").textContent = t("next_goal_label");
+  $("#next-achievement-title").textContent = t("next_goal_title");
 
   applyTheme(state.theme);
   renderCourseInfo();
@@ -955,6 +976,37 @@ function renderStats() {
   }
   $("#continue-button-label").textContent = continueLabel;
   $("#continue-button").disabled = nextLessonIndex === -1 && activeLessonFocus !== "all";
+  renderDashboardWidgets();
+}
+
+function renderDashboardWidgets() {
+  const progress = getCourseProgress();
+  const completedCount = progress.completed.length;
+  const weeklyCount = Math.min(5, Math.max(0, state.streak));
+  const weeklyPercent = weeklyCount * 20;
+  $("#weekly-goal-count").textContent = `${weeklyCount} / 5`;
+  $("#goal-ring-value").textContent = `${weeklyPercent}%`;
+  $(".goal-ring").style.background = `conic-gradient(var(--purple) ${weeklyPercent}%, #eee9e3 ${weeklyPercent}% 100%)`;
+  $("#weekly-goal-fill").style.width = `${weeklyPercent}%`;
+  $("#weekly-goal-description").textContent = weeklyCount >= 5 ? t("weekly_goal_done") : t("weekly_goal_more");
+
+  const studiedToday = state.lastStudyDate === getLocalDateKey(new Date());
+  const studyMinutes = studiedToday ? Math.min(45, 10 + completedCount * 3) : 0;
+  $("#study-time-value").textContent = state.interfaceLanguage === "en"
+    ? `${studyMinutes} min`
+    : state.interfaceLanguage === "uz"
+      ? `${studyMinutes} daq`
+      : `${studyMinutes} мин`;
+  $("#study-time-description").textContent = studiedToday ? t("study_time_practice") : t("study_time_start");
+
+  const nextLessonIndex = getNextLessonIndex(progress);
+  const remaining = nextLessonIndex === -1 ? 0 : 1;
+  $("#next-achievement-value").textContent = state.interfaceLanguage === "en"
+    ? `${remaining} ${t("next_goal_lesson")}`
+    : state.interfaceLanguage === "uz"
+      ? `${remaining} ${t("next_goal_lesson")}`
+      : `${remaining} ${t("next_goal_lesson")}`;
+  $("#next-achievement-description").textContent = nextLessonIndex === -1 ? t("weekly_goal_done") : t("next_goal_desc");
 }
 
 function getNextLessonIndex(progress = getCourseProgress()) {

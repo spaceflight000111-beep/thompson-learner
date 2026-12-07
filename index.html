@@ -6,9 +6,9 @@
   <meta name="theme-color" content="#faf8f5">
   <meta name="description" content="Короткие уроки и практика языков с Thompson Learner.">
   <title>Thompson Learner — языковая практика</title>
-  <link rel="stylesheet" href="style.css?v=voice-v1">
-  <script src="ai-config.js?v=voice-v1" defer></script>
-  <script src="app.js?v=voice-v1" defer></script>
+  <link rel="stylesheet" href="style.css?v=widgets-v1">
+  <script src="ai-config.js?v=widgets-v1" defer></script>
+  <script src="app.js?v=widgets-v1" defer></script>
 </head>
 <body>
   <div class="app-shell">
@@ -111,6 +111,50 @@
           <p id="daily-challenge-question" class="daily-challenge-question">Что означает это слово?</p>
           <div id="daily-challenge-options" class="daily-challenge-options"></div>
           <p id="daily-challenge-feedback" class="daily-challenge-feedback" aria-live="polite"></p>
+        </section>
+
+        <section class="dashboard-widgets" aria-label="Виджеты прогресса">
+          <article class="dashboard-widget widget-goal">
+            <div class="widget-heading">
+              <div>
+                <p id="weekly-goal-label" class="eyebrow">НЕДЕЛЬНАЯ ЦЕЛЬ</p>
+                <h3 id="weekly-goal-title">Учись регулярно</h3>
+              </div>
+              <span id="weekly-goal-count" class="widget-badge">0 / 5</span>
+            </div>
+            <div class="goal-ring" aria-label="Прогресс недельной цели">
+              <span id="goal-ring-value">0%</span>
+            </div>
+            <div class="widget-progress-track" aria-hidden="true"><span id="weekly-goal-fill"></span></div>
+            <p id="weekly-goal-description" class="widget-description">Ещё немного — и цель выполнена.</p>
+          </article>
+
+          <article class="dashboard-widget widget-time">
+            <div class="widget-heading">
+              <div>
+                <p id="study-time-label" class="eyebrow">ВРЕМЯ УЧЁБЫ</p>
+                <h3 id="study-time-title">Сегодня</h3>
+              </div>
+              <span class="widget-icon" aria-hidden="true">◷</span>
+            </div>
+            <strong id="study-time-value" class="widget-big-value">0 мин</strong>
+            <p id="study-time-description" class="widget-description">Начни короткую сессию.</p>
+          </article>
+
+          <article class="dashboard-widget widget-achievement">
+            <div class="widget-heading">
+              <div>
+                <p id="next-achievement-label" class="eyebrow">СЛЕДУЮЩАЯ ЦЕЛЬ</p>
+                <h3 id="next-achievement-title">Сделай первый шаг</h3>
+              </div>
+              <span class="widget-icon widget-icon-achievement" aria-hidden="true">✦</span>
+            </div>
+            <strong id="next-achievement-value" class="widget-big-value">1 урок</strong>
+            <div class="achievement-preview" aria-hidden="true">
+              <span></span><span></span><span></span><span></span>
+            </div>
+            <p id="next-achievement-description" class="widget-description">Пройди урок и получи XP.</p>
+          </article>
         </section>
 
         <div class="section-heading">
