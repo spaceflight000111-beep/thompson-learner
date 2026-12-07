@@ -378,7 +378,8 @@ h1 { margin-bottom: 0; font-size: clamp(22px, 2.6vw, 29px); }
 
 .theme-toggle { display: inline-flex; min-height: 34px; align-items: center; gap: 6px; padding: 0 10px; border: 1px solid var(--line); border-radius: 9px; color: var(--ink); background: var(--card); font-size: 10px; font-weight: 700; white-space: nowrap; cursor: pointer; }
 .theme-toggle span:first-child { color: var(--red-dark); font-size: 15px; }
-.seasonal-snow { position: fixed; inset: 0; z-index: 20; width: 100%; height: 100%; pointer-events: none; }
+.seasonal-snow { position: fixed; inset: 0; z-index: 1; width: 100%; height: 100%; pointer-events: none; }
+.app-shell { position: relative; z-index: 2; }
 
 [data-theme="dark"] {
   color-scheme: dark;
@@ -1019,6 +1020,9 @@ body {
 
 .welcome-card {
   min-height: 258px;
+  position: relative;
+  isolation: isolate;
+  z-index: 2;
   border: 1px solid rgba(255, 255, 255, 0.18);
   border-radius: 22px;
   background:
